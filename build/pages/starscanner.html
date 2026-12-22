@@ -1,0 +1,116 @@
+<!--meta {
+ "file": "starscanner.html",
+ "title": "Star Scanner | Free Google Business Profile Audit, Score out of 100",
+ "description": "Paste a Google Maps link and Star Scanner scores your listing out of 100 against nearby competitors, with a 12-check website scan. Free. By Subhan Balbale.",
+ "about": "#starscanner",
+ "crumbs": [["Star Scanner", "starscanner.html"]],
+ "ld": [
+  {"@type": "SoftwareApplication", "@id": "{{ORIGIN}}/#starscanner", "name": "Star Scanner",
+   "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+   "url": "{{SS_ORIGIN}}/",
+   "description": "Free Google Business Profile and website audit. Paste a Google Maps link to get one score out of 100 covering reviews and search positions against nearby competitors, rating, profile completeness and a 12-check website scan. Also runs Subhan's Smart Review System.",
+   "creator": {"@id": "{{ORIGIN}}/#subhan"},
+   "publisher": {"@id": "{{ORIGIN}}/#organization"},
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free audit, 5 per visitor per day"}}
+ ]
+} -->
+    <section class="wrap pt-10 sm:pt-16 lg:pt-20" aria-labelledby="ss-title">
+      <p class="eyebrow">{{SS_STATUS}} · Free</p>
+      <h1 id="ss-title" class="t-display mt-6 max-w-[18ch]">Star Scanner: a free score for your Google listing.</h1>
+      <p class="t-lead mt-6 max-w-[60ch]">Paste your Google Maps link and Star Scanner gives your business one score out of 100. It compares your reviews and search positions with the shops near you, checks your rating and profile, and runs 12 checks on your website plus Google's own phone speed test.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://wa.me/919372407018?text=Hi%20Subhan%2C%20please%20tell%20me%20when%20Star%20Scanner%20launches." class="btn" target="_blank" rel="noopener">Tell me when it launches</a>
+        <a href="#score" class="btn-light">How the score works</a>
+      </div>
+      <div class="capsule mt-12 max-w-2xl justify-between" aria-hidden="true">
+        <span class="min-w-0 truncate text-muted">https://maps.app.goo.gl/your-business</span>
+        <span class="chip shrink-0">Scan</span>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="what-title">
+      <h2 id="what-title" class="t-h2 max-w-[22ch]">What is Star Scanner?</h2>
+      <p class="answer">Star Scanner is a free audit tool built by Subhan Balbale of FlowCraft Studio. It reads your Google Business Profile and your website, compares them with the businesses ranking near you, and returns one score out of 100 with plain-language fixes. It is also the platform behind Subhan's Smart Review System.</p>
+    </section>
+
+    <section id="score" class="bg-white" aria-labelledby="score-title">
+      <div class="wrap section">
+        <h2 id="score-title" class="t-h2 max-w-[24ch]">How does Star Scanner calculate your score?</h2>
+        <p class="answer">Star Scanner adds up five parts. Reviews against your top three nearby competitors and your search positions are worth 25 points each, your website 20, your star rating 15 and your profile completeness 15. The weights are published, and no total is shown unless at least half of the points could be measured.</p>
+        <div class="mt-10 overflow-x-auto">
+          <table class="compare min-w-[640px]">
+            <thead><tr><th scope="col">Part</th><th scope="col" class="tnum">Points</th><th scope="col">What is measured</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Reviews</th><td class="tnum">25</td><td>Your review count against the average of the top 3 nearby competitors</td></tr>
+              <tr><th scope="row">Search positions</th><td class="tnum">25</td><td>Where you appear on up to 4 local searches, such as "your category in your area" and nearby within 2 km. Top 3 earns full marks, 4 to 10 half, 11 to 20 a quarter</td></tr>
+              <tr><th scope="row">Website</th><td class="tnum">20</td><td>12 checks on your site plus Google's phone speed test</td></tr>
+              <tr><th scope="row">Rating</th><td class="tnum">15</td><td>Zero at 3.5 stars or below, full marks at 4.8 stars or above</td></tr>
+              <tr><th scope="row">Profile</th><td class="tnum">15</td><td>Website link, phone, hours, open status and photos, 3 points each</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="card bg-ground"><p class="tnum text-2xl font-semibold">80+</p><p class="mt-1 text-muted">Strong listing</p></li>
+          <li class="card bg-ground"><p class="tnum text-2xl font-semibold">60 to 79</p><p class="mt-1 text-muted">Room to grow</p></li>
+          <li class="card bg-ground"><p class="tnum text-2xl font-semibold">40 to 59</p><p class="mt-1 text-muted">Falling behind</p></li>
+          <li class="card bg-ground"><p class="tnum text-2xl font-semibold">Below 40</p><p class="mt-1 text-muted">Hard to find</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="web-title">
+      <h2 id="web-title" class="t-h2 max-w-[24ch]">What does the website check look at?</h2>
+      <p class="answer">The website check runs 12 tests that decide whether Google and customers can use your site: a secure connection, page title, search description, phone layout, main heading, business details for Google, tap to call, one address per page, share preview, image descriptions, server response and page size. Google's phone speed test is added on top.</p>
+      <ol class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="card">Secure connection (https)</li>
+        <li class="card">Page title, the blue link in Google</li>
+        <li class="card">Search description</li>
+        <li class="card">Works on a phone</li>
+        <li class="card">Main heading</li>
+        <li class="card">Business details for Google (schema)</li>
+        <li class="card">Tap to call</li>
+        <li class="card">One address per page (canonical)</li>
+        <li class="card">Looks right when shared on WhatsApp</li>
+        <li class="card">Image descriptions</li>
+        <li class="card">Server response time</li>
+        <li class="card">Page size</li>
+      </ol>
+    </section>
+
+    <section class="wrap pb-20 sm:pb-28" aria-labelledby="honest-title">
+      <div class="panel-pink" data-reveal>
+        <h2 id="honest-title" class="t-h2 max-w-[22ch]">Why can you trust a Star Scanner score?</h2>
+        <p class="mt-6 max-w-[60ch] text-lg">Star Scanner would rather refuse than report on the wrong business. A typed name must match the business Google returns, a website address is never searched as a shop name, and a score is only shown when enough of it could be measured. Every weight is published, so you can check the maths yourself.</p>
+      </div>
+    </section>
+
+    <section class="wrap pb-20 sm:pb-28" aria-labelledby="next-title">
+      <h2 id="next-title" class="t-h2 max-w-[24ch]">What should you do with a low score?</h2>
+      <p class="answer">Fix the cheapest gaps first. Missing hours, phone or photos on your Google profile take minutes. A review gap against nearby shops is closed by asking every customer at the right moment, which is what the Smart Review System does. Website and ranking gaps are what Subhan Balbale's local SEO work covers.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="reviews.html" class="btn">See the Smart Review System</a>
+        <a href="seo-retainers.html" class="btn-light">Local SEO with Super-SPA</a>
+      </div>
+    </section>
+
+    <section class="wrap pb-20 sm:pb-28" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="t-h2">Questions about Star Scanner</h2>
+      <div class="mt-10 grid gap-3">
+        <details class="faq">
+          <summary>Is the Star Scanner audit really free?</summary>
+          <div class="faq-a"><p>Yes. The Star Scanner audit costs nothing. Each visitor can run 5 audits a day so the service stays fast for everyone. The only paid part of Star Scanner is the Smart Review System, at {{SSRS_MONTH}} a month per outlet.</p></div>
+        </details>
+        <details class="faq">
+          <summary>What do I need to run a Star Scanner audit?</summary>
+          <div class="faq-a"><p>You need your Google Maps link, from the Share button on your listing, or your exact business name as it appears on Google. Star Scanner finds your listing, the competitors ranking around you and your website from that one input. You do not need to log in to Google.</p></div>
+        </details>
+        <details class="faq">
+          <summary>When will Star Scanner launch?</summary>
+          <div class="faq-a"><p>Star Scanner is launching soon at starscanner.flowcraftstudio.in. The last setup steps, such as the Google Maps connection, are being finished now. Message Subhan Balbale on WhatsApp at {{PHONE}} if you want the link as soon as it opens.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Who built Star Scanner?</summary>
+          <div class="faq-a"><p>Star Scanner was engineered by Subhan Balbale, the founder of FlowCraft Studio in Navi Mumbai. Subhan wrote the scoring rules himself and published every weight, so nothing in the score is hidden.</p></div>
+        </details>
+      </div>
+    </section>

@@ -1,0 +1,44 @@
+# Firebase App Hosting. Create the backend with "web" as the root directory.
+# Secrets are named here, never stored: create each first with
+#   firebase apphosting:secrets:set NAME
+# and grant it to the backend when the CLI offers. A secret named below that
+# does not exist fails the rollout, which is why the optional ones are commented out.
+# Firestore needs no keys here: App Hosting provides the project's own credentials.
+
+runConfig:
+  # Pages are static and served from cache; the server wakes for forms and /admin.
+  minInstances: 0
+  maxInstances: 2
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://flowcraftstudio.in
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Launch day only: lets Google index the site. Until then every page says noindex.
+  # - variable: NEXT_PUBLIC_INDEXABLE
+  #   value: "1"
+  #   availability:
+  #     - BUILD
+  #     - RUNTIME
+
+  # Server only, RUNTIME alone, so it never lands in a build log or bundle.
+  - variable: ADMIN_SECRET
+    secret: ADMIN_SECRET
+    availability:
+      - RUNTIME
+
+  # Lead alerts. Uncomment once both secrets exist.
+  # - variable: TELEGRAM_BOT_TOKEN
+  #   secret: TELEGRAM_BOT_TOKEN
+  #   availability:
+  #     - RUNTIME
+  # - variable: TELEGRAM_CHAT_ID
+  #   secret: TELEGRAM_CHAT_ID
+  #   availability:
+  #     - RUNTIME

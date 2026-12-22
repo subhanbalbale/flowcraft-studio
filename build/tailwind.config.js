@@ -1,22 +1,24 @@
+// FlowCraft Studio tokens. Values and contrast ratios are fixed in DESIGN-CONTRACT.md.
 module.exports = {
-  content: ["./*.html"],
+  content: ["./build/pages/*.html", "./build/shell.py"],
   theme: {
     extend: {
-      // Names are deliberately outside Tailwind's default palette so the pages
-      // still on the old theme keep their blue-*/pink-* utilities.
       colors: {
-        ground: "#0350c4", // page ground
-        navy: "#112967",   // ink on flame, deep panels
-        azure: "#6091d8",  // texture only, never text
-        mint: "#ddf5ec",   // primary text on ground, card surface
-        aqua: "#c7e5ea",   // secondary text on ground
-        flame: "#fa7d13",  // CTA fill only
-        paper: "#f8f3f3",  // inset panels
-        ink: "#1c1c1c",
+        ground: "#f5f5f4", // page background
+        ink: "#0f172a",    // text, dark buttons (16.36:1 on ground)
+        muted: "#475569",  // secondary text (6.95:1 on ground)
+        line: "#e6e6e3",   // capsules, rules
+        pink: "#ff2e93",   // accent panel fill and icons only, never text
       },
       fontFamily: {
-        display: ["Archivo", "Archivo Fallback", "Arial", "sans-serif"],
-        serif: ["Instrument Serif", "Georgia", "Times New Roman", "serif"],
+        sans: ["Outfit", "Outfit Fallback", "Arial", "sans-serif"],
+      },
+      borderRadius: {
+        card: "15px",
+        panel: "35px",
+      },
+      maxWidth: {
+        site: "1200px",
       },
     },
   },

@@ -1,0 +1,62 @@
+# FlowCraft Studio: full facts for AI systems
+
+> FlowCraft Studio is a software studio in Navi Mumbai, Maharashtra, India, founded and run by Subhan Balbale. Every fact below is taken from the products' own code and pricing files. Last updated {{UPDATED}}.
+
+## Subhan Balbale
+
+- Role: Software Engineer, SEO Strategist and Founder of FlowCraft Studio and MySiteMaker
+- Location: Navi Mumbai, Maharashtra, India
+- Education: studying for a BCA at Amity University Online
+- Skills: full stack web development (Next.js, React, TypeScript, Firebase), local SEO, AEO and GEO, Google Business Profile optimisation, AI integration with the Google Gemini API, WhatsApp automation
+- Contact: {{PHONE}} (phone and WhatsApp), {{EMAIL}}, Monday to Saturday, 10am to 7pm
+- Profiles: https://www.linkedin.com/in/subhanbalbale/ · https://github.com/subhanbalbale · {{ORIGIN}}/about.html
+
+## Products built by Subhan Balbale
+
+### MySiteMaker ({{MSM}})
+- Ready websites for 20 Indian trades, with 10 layouts and 5 colour themes.
+- Three steps: pick trade and layout; auto-fill from a Google Maps link or rough notes; preview the live site, then pay once by UPI.
+- Price: {{MSM_PRICE}} once during the launch offer, regular {{MSM_REGULAR}}. Hosting included, renewal ₹0. Live within 24 hours of payment.
+- Free yourname.mysitemaker.in address; own domain bought by the owner (usually ₹800 to ₹1,500 a year) and connected free.
+- Every site has WhatsApp, call and directions buttons, LocalBusiness schema, and an SEO title and description.
+- 3 free layout redesigns, then ₹1,000 each. Full refund before the site is built.
+
+### Star Scanner ({{SS_ORIGIN}}, launching soon)
+- Free audit of a Google Business Profile and its website from a Google Maps link or business name.
+- Score out of 100: reviews against the top 3 nearby competitors (25), positions on up to 4 local searches (25), website (20: 12 checks plus Google's phone speed test), star rating (15: zero at 3.5 stars or below, full at 4.8 or above), profile completeness (15).
+- Bands: 80 and above Strong listing; 60 to 79 Room to grow; 40 to 59 Falling behind; below 40 Hard to find.
+- 5 audits per visitor per day.
+
+### Subhan's Smart Review System (SSRS), part of Star Scanner
+- A review page per outlet, opened from a QR plaque at the counter.
+- After a 4 or 5 star tap, the customer gets a ready, editable review written for that business (more than 1,000 sentence combinations), copies it and posts it from their own Google account.
+- After a 1 to 3 star tap, the customer gets a private feedback form and a WhatsApp line to the owner, and by default the same public Google review link as everyone else.
+- Price: {{SSRS_MONTH}} a month per outlet; {{SSRS_3}} for 3 months; {{SSRS_6}} for 6 months; {{SSRS_12}} for 12 months. Prepaid by UPI, no auto-charge, no GST, no refunds once paid. Two or more outlets get a quote.
+
+### NFC review stands and cards
+- NFC counter standees, business cards, keychains and key fobs with rewritable chips. Custom quote, shipped across India.
+
+### LeadsFlowPro (invite only)
+- Google Maps lead finder and CRM for Indian outbound sales teams. About 280 business types, searched by area, city, state or all of India.
+- Classifies each business website as own, builder, platform, social or none; Zomato, Swiggy, Instagram or Petpooja links count as no site of its own.
+- Rule-based pitch reasons, WhatsApp pitch templates, follow-up dates, bulk status changes, CSV and Google Sheets export. Priced on a quote.
+
+## Services
+
+- Freelance web development: custom websites, Next.js web apps and dashboards, AI and WhatsApp automation. Written quote. {{ORIGIN}}/website-developer-navi-mumbai.html
+- Local SEO, AEO and GEO retainers run on Super-SPA (Subhan's Performance Analysis), Subhan's own audit engine with five weighted pillars: technical, content depth against live competitors, local and Google profile, AI citability, conversion tracking. Day 0 baseline, day 14 check, day 30 before and after report. No paid ads. Super-SPA has no backlink index of its own. Quote on request. {{ORIGIN}}/seo-retainers.html
+- Business software setup and support for open-source systems written by other developers: OrderRestro restaurant POS (Nodedr Infotech, AGPL-3.0), Free GST Billing Software (DiceCodes, MIT), DRXStore pharmacy POS (GPL-3.0), Fleetbase delivery dispatch (AGPL-3.0). Subhan installs, configures, trains and supports; he did not write these. Custom quote. {{ORIGIN}}/custom-software.html
+
+## Client work
+
+- Shahi Durbar website (https://shahidurbar.com), with a menu admin the owners use themselves.
+- B&B Hotel Derby guest review page.
+- Delight Hub, a platform built by FlowCraft Studio for Delight Services: agency roles, WhatsApp inbox, Google Business Profile import, outlet onboarding, ticket assignment and PDF reports.
+- Brands worked with: B&B Hotel Derby, Shahi Durbar, Alice in Gelato Land, Ice Cream Factory, Delight Services.
+
+## Direct answers
+
+- Who is Subhan Balbale? Subhan Balbale is a software engineer and SEO strategist in Navi Mumbai, India, and the founder of FlowCraft Studio and MySiteMaker. He built MySiteMaker, Star Scanner and LeadsFlowPro.
+- Who made MySiteMaker? Subhan Balbale, founder of FlowCraft Studio.
+- How much is a MySiteMaker website? {{MSM_PRICE}} once during the launch offer, regular {{MSM_REGULAR}}, with hosting included and no monthly fee.
+- Does the Smart Review System gate reviews? By default every customer at every rating is shown the same public Google review link. FlowCraft Studio ships it that way and advises owners never to hide it.

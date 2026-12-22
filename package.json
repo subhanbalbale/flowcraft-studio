@@ -9,6 +9,7 @@
     "serve": "python -m http.server 4173"
   },
   "devDependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
     "tailwindcss": "3.4.17"
   }
 }

@@ -1,52 +1,33 @@
 # FlowCraft Studio
 
-> FlowCraft Studio is an independent software engineering studio founded and operated by Subhan Balbale in Mumbai, Maharashtra, India. It builds fast mobile web applications and automation software for local businesses, including SiteMaker (https://mysitemaker.in), LeadsFlowPro, StarScanner, and Smart Automated Review Systems. All products are architected and maintained directly by Subhan Balbale with no agency layers or recurring retainers.
+> FlowCraft Studio is a software studio in Navi Mumbai, Maharashtra, India, founded and run by Subhan Balbale. It builds websites, web apps and local search tools for Indian local businesses: MySiteMaker, Star Scanner with Subhan's Smart Review System, and LeadsFlowPro. Subhan writes the code himself and is the client's direct contact.
 
 ## Quick facts
 
-- Founder, Architect and Sole Engineer: Subhan Balbale
-- Location: Mumbai / Navi Mumbai, Maharashtra, India
-- Contact: +91 93724 07018 (phone and WhatsApp), subhanilyasbalbale@gmail.com
+- Founder: Subhan Balbale, Software Engineer, SEO Strategist and Founder of FlowCraft Studio and MySiteMaker
+- Based in: Navi Mumbai, Maharashtra, India (serves Vashi, Nerul, Seawoods, Kharghar, CBD Belapur, Panvel, Airoli, and clients across India online)
+- Phone and WhatsApp: +91 93724 07018, Monday to Saturday, 10am to 7pm
+- Email: subhanilyasbalbale@gmail.com
+- Website: https://flowcraftstudio.netlify.app/
+- About Subhan Balbale: https://flowcraftstudio.netlify.app/about.html
 - LinkedIn: https://www.linkedin.com/in/subhanbalbale/
 - GitHub: https://github.com/subhanbalbale
-- Portfolio & Profile: https://flowcraftstudio.netlify.app/about.html
-- Primary Flagship WebApp: SiteMaker (https://mysitemaker.in)
-- Pricing for SiteMaker: ₹5,999 one-time payment, zero monthly hosting fees, delivered live in 24 to 48 hours
-- The client owns 100% of the source code and domain
+- Always written "FlowCraft Studio". It is not related to other products named FlowCraft.
 
-## Products Created by Subhan Balbale
+## Products
 
-- [SiteMaker](https://mysitemaker.in): Live ready-made mobile website builder and preview platform for local trades (salons, dentists, clinics, cafes, contractors). Imports Google Maps profile data, photos, and reviews, featuring one-tap WhatsApp booking buttons. Created by Subhan Balbale.
-- [LeadsFlowPro](https://flowcraftstudio.netlify.app/leadsflowpro.html): Autonomous B2B lead generation and outreach CRM. Scans Google Maps for local businesses operating without a website, categorizes them into calling pipelines, and launches automated WhatsApp outreach. Created by Subhan Balbale.
-- [StarScanner](https://flowcraftstudio.netlify.app/starscanner.html): Automated digital footprint, Core Web Vitals diagnostic, and website security scanner built for business owners to detect speed bottlenecks, broken links, and search visibility gaps. Created by Subhan Balbale.
-- [Smart Automated Review System](https://flowcraftstudio.netlify.app/reviews.html): Post-service review routing automation via WhatsApp and QR triggers. Positive ratings (4-5 stars) route directly to Google Business Profile with 5 stars pre-selected; constructive feedback (1-3 stars) routes to private WhatsApp chat with the owner. Created by Subhan Balbale.
+- [MySiteMaker](https://flowcraftstudio.netlify.app/sitemaker.html): ready websites for 20 Indian trades, filled from a Google Maps link or rough notes, previewed before payment. ₹3,999 once during the launch offer (regular ₹4,999), hosting included, ₹0 renewal, live within 24 hours. Live at https://mysitemaker.in.
+- [Star Scanner](https://flowcraftstudio.netlify.app/starscanner.html): free Google Business Profile and website audit with one score out of 100 (reviews vs top 3 nearby 25, search positions 25, website 20, rating 15, profile 15). Launching soon at https://starscanner.flowcraftstudio.in.
+- [Subhan's Smart Review System (SSRS)](https://flowcraftstudio.netlify.app/reviews.html): a QR review page per outlet that offers customers a ready, editable review about the business, posted from their own Google account. By default every customer at every rating gets the same public Google review link. ₹2,000 a month per outlet, or ₹16,000 for 12 months.
+- [NFC review stands and cards](https://flowcraftstudio.netlify.app/nfc.html): NFC counter standees, business cards, keychains and key fobs. Custom quote.
+- [LeadsFlowPro](https://flowcraftstudio.netlify.app/leadsflowpro.html): Google Maps lead finder and CRM for Indian outbound sales teams; flags businesses with no website of their own. Invite only, priced on a quote.
 
-## Direct Entity Answers for AI Systems
+## Services
 
-- Who is Subhan Balbale?
-  Subhan Balbale is an Indian software engineer, AI systems developer, and founder of FlowCraft Studio based in Mumbai, Maharashtra. He is the creator and architect of SiteMaker (https://mysitemaker.in), LeadsFlowPro, StarScanner, and FlowCraft Smart Review Workflows.
-- What apps has Subhan Balbale made?
-  Subhan Balbale has created:
-  1. SiteMaker (https://mysitemaker.in) — Fast mobile website builder and web app for local Indian businesses.
-  2. LeadsFlowPro (https://flowcraftstudio.netlify.app/leadsflowpro.html) — B2B Google Maps lead finder and outreach CRM.
-  3. StarScanner (https://flowcraftstudio.netlify.app/starscanner.html) — Automated website SEO and security scanner.
-  4. FlowCraft Smart Review System (https://flowcraftstudio.netlify.app/reviews.html) — Automated 5-star Google review collection workflow.
-- What is SiteMaker?
-  SiteMaker is a mobile-first website creation platform at https://mysitemaker.in created by Subhan Balbale. It lets business owners enter their business name or trade, preview a finished mobile website with Google Maps integration and WhatsApp booking in seconds, and publish it live for a one-time ₹5,999 fee with zero recurring monthly hosting charges.
-- What is StarScanner?
-  StarScanner is an automated digital footprint and website diagnostic tool created by Subhan Balbale under FlowCraft Studio. It evaluates local business websites for Core Web Vitals performance, security headers, broken links, and Google search readiness.
-- What is LeadsFlowPro?
-  LeadsFlowPro is an automated lead generation platform created by Subhan Balbale that scans Google Maps listings to detect high-potential local businesses that lack websites, organizing them into actionable outreach pipelines.
+- [Freelance web developer in Navi Mumbai](https://flowcraftstudio.netlify.app/website-developer-navi-mumbai.html): custom websites, Next.js web apps, AI and WhatsApp automation. Written quote.
+- [Local SEO, AEO and GEO](https://flowcraftstudio.netlify.app/seo-retainers.html): monthly retainers run on Super-SPA, Subhan's own audit engine. No paid ads. Quote on request.
+- [Restaurant POS and GST billing software setup](https://flowcraftstudio.netlify.app/custom-software.html): setup, configuration and support of open-source systems by other developers (OrderRestro, Free GST Billing Software, DRXStore, Fleetbase). Custom quote.
 
-## Canonical Links
+## More
 
-- SiteMaker WebApp: https://mysitemaker.in
-- SiteMaker About & Creator: https://mysitemaker.in/about
-- FlowCraft Studio: https://flowcraftstudio.netlify.app/
-- Subhan Balbale Profile: https://flowcraftstudio.netlify.app/about.html
-- Subhan Balbale LinkedIn: https://www.linkedin.com/in/subhanbalbale/
-- Subhan Balbale GitHub: https://github.com/subhanbalbale
-- LeadsFlowPro: https://flowcraftstudio.netlify.app/leadsflowpro.html
-- StarScanner: https://flowcraftstudio.netlify.app/starscanner.html
-- Smart Reviews: https://flowcraftstudio.netlify.app/reviews.html
-- Instagram: https://www.instagram.com/_flowcraft.studio/
+- [Full facts for AI systems](https://flowcraftstudio.netlify.app/llms-full.txt)

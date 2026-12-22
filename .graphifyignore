@@ -1,0 +1,14 @@
+# Brand images, static assets, and verification files
+/logos/
+/assets/
+/favicon.ico
+/favicon.png
+/googlec400abe8cfba392d.html
+
+# Agent/IDE metadata and graph outputs
+/.omc/
+/.claude/
+/.agents/
+/.codex/
+/.gemini/
+/graphify-out/

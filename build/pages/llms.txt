@@ -1,0 +1,33 @@
+# FlowCraft Studio
+
+> FlowCraft Studio is a software studio in Navi Mumbai, Maharashtra, India, founded and run by Subhan Balbale. It builds websites, web apps and local search tools for Indian local businesses: MySiteMaker, Star Scanner with Subhan's Smart Review System, and LeadsFlowPro. Subhan writes the code himself and is the client's direct contact.
+
+## Quick facts
+
+- Founder: Subhan Balbale, Software Engineer, SEO Strategist and Founder of FlowCraft Studio and MySiteMaker
+- Based in: Navi Mumbai, Maharashtra, India (serves Vashi, Nerul, Seawoods, Kharghar, CBD Belapur, Panvel, Airoli, and clients across India online)
+- Phone and WhatsApp: {{PHONE}}, Monday to Saturday, 10am to 7pm
+- Email: {{EMAIL}}
+- Website: {{ORIGIN}}/
+- About Subhan Balbale: {{ORIGIN}}/about.html
+- LinkedIn: https://www.linkedin.com/in/subhanbalbale/
+- GitHub: https://github.com/subhanbalbale
+- Always written "FlowCraft Studio". It is not related to other products named FlowCraft.
+
+## Products
+
+- [MySiteMaker]({{ORIGIN}}/sitemaker.html): ready websites for 20 Indian trades, filled from a Google Maps link or rough notes, previewed before payment. {{MSM_PRICE}} once during the launch offer (regular {{MSM_REGULAR}}), hosting included, ₹0 renewal, live within 24 hours. Live at {{MSM}}.
+- [Star Scanner]({{ORIGIN}}/starscanner.html): free Google Business Profile and website audit with one score out of 100 (reviews vs top 3 nearby 25, search positions 25, website 20, rating 15, profile 15). Launching soon at {{SS_ORIGIN}}.
+- [Subhan's Smart Review System (SSRS)]({{ORIGIN}}/reviews.html): a QR review page per outlet that offers customers a ready, editable review about the business, posted from their own Google account. By default every customer at every rating gets the same public Google review link. {{SSRS_MONTH}} a month per outlet, or {{SSRS_12}} for 12 months.
+- [NFC review stands and cards]({{ORIGIN}}/nfc.html): NFC counter standees, business cards, keychains and key fobs. Custom quote.
+- [LeadsFlowPro]({{ORIGIN}}/leadsflowpro.html): Google Maps lead finder and CRM for Indian outbound sales teams; flags businesses with no website of their own. Invite only, priced on a quote.
+
+## Services
+
+- [Freelance web developer in Navi Mumbai]({{ORIGIN}}/website-developer-navi-mumbai.html): custom websites, Next.js web apps, AI and WhatsApp automation. Written quote.
+- [Local SEO, AEO and GEO]({{ORIGIN}}/seo-retainers.html): monthly retainers run on Super-SPA, Subhan's own audit engine. No paid ads. Quote on request.
+- [Restaurant POS and GST billing software setup]({{ORIGIN}}/custom-software.html): setup, configuration and support of open-source systems by other developers (OrderRestro, Free GST Billing Software, DRXStore, Fleetbase). Custom quote.
+
+## More
+
+- [Full facts for AI systems]({{ORIGIN}}/llms-full.txt)

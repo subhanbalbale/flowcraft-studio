@@ -1,3 +1,29 @@
-/nfc.html    /reviews.html    301!
-/nfc         /reviews.html    301!
-/reviews     /reviews.html    200
+# Old and alias URLs
+/mysitemaker        /sitemaker.html    301!
+/mysitemaker.html   /sitemaker.html    301!
+/reviews            /reviews.html      200
+
+# Source and tooling folders are published with the site (Netlify publishes "."), so hide them
+/build/*            /404.html          404!
+/reference/*        /404.html          404!
+/graphify-out/*     /404.html          404!
+/node_modules/*     /404.html          404!
+/.codex/*           /404.html          404!
+/web/*              /404.html          404!
+/mockups/*          /404.html          404!
+/reference-slateteams/*  /404.html     404!
+/AGENTS.md          /404.html          404!
+/AUDIT-REPORT.md    /404.html          404!
+/CLAUDE.md          /404.html          404!
+/DESIGN-CONTRACT.md /404.html          404!
+/REFERENCE-NOTES.md /404.html          404!
+/TODO-SEO-GEO.md    /404.html          404!
+/COPY.md            /404.html          404!
+/PROFILE-BIOS.md    /404.html          404!
+/DESIGN-CONTRACT-static-v1.md  /404.html  404!
+/REFERENCE-NOTES-slateteams.md /404.html  404!
+/package.json       /404.html          404!
+/package-lock.json  /404.html          404!
+
+# Launch day, once flowcraftstudio.in points at this site, uncomment:
+# https://flowcraftstudio.netlify.app/*  https://flowcraftstudio.in/:splat  301!
