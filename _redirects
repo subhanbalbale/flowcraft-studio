@@ -1,3 +1,8 @@
+﻿# Permanent redirect to new production domain on Firebase App Hosting
+https://flowcraftstudio.netlify.app/*  https://flowcraftstudio.in/:splat  301!
+http://flowcraftstudio.netlify.app/*   https://flowcraftstudio.in/:splat  301!
+
+# Legacy fallback rules
 /nfc.html    /reviews.html    301!
 /nfc         /reviews.html    301!
 /reviews     /reviews.html    200
