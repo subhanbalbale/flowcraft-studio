@@ -20,12 +20,12 @@ env:
       - BUILD
       - RUNTIME
 
-  # Launch day only: lets Google index the site. Until then every page says noindex.
-  # - variable: NEXT_PUBLIC_INDEXABLE
-  #   value: "1"
-  #   availability:
-  #     - BUILD
-  #     - RUNTIME
+  # Launch day: lets Google index the site.
+  - variable: NEXT_PUBLIC_INDEXABLE
+    value: "1"
+    availability:
+      - BUILD
+      - RUNTIME
 
   # Server only, RUNTIME alone, so it never lands in a build log or bundle.
   - variable: ADMIN_SECRET
