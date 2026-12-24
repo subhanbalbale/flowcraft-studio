@@ -33,12 +33,12 @@ env:
     availability:
       - RUNTIME
 
-  # Lead alerts. Uncomment once both secrets exist.
-  # - variable: TELEGRAM_BOT_TOKEN
-  #   secret: TELEGRAM_BOT_TOKEN
-  #   availability:
-  #     - RUNTIME
-  # - variable: TELEGRAM_CHAT_ID
-  #   secret: TELEGRAM_CHAT_ID
-  #   availability:
-  #     - RUNTIME
+  # Lead alerts to Telegram.
+  - variable: TELEGRAM_BOT_TOKEN
+    secret: TELEGRAM_BOT_TOKEN
+    availability:
+      - RUNTIME
+  - variable: TELEGRAM_CHAT_ID
+    secret: TELEGRAM_CHAT_ID
+    availability:
+      - RUNTIME
