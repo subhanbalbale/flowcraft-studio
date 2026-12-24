@@ -27,7 +27,9 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 export type Lead = {
   id: string;
   need: string;
-  when: string;
+  detail?: string;
+  /// Leads saved before the form asked each service its own question.
+  when?: string;
   name: string;
   phone: string;
   page: string;
@@ -36,7 +38,7 @@ export type Lead = {
   createdAt: number;
 };
 
-export type NewLead = Pick<Lead, "need" | "when" | "name" | "phone" | "page">;
+export type NewLead = Pick<Lead, "need" | "detail" | "name" | "phone" | "page">;
 
 // ---- Firestore ----
 
@@ -84,7 +86,7 @@ export async function listLeads(): Promise<Lead[]> {
   const snap = await db().collection("leads").orderBy("createdAt", "desc").limit(500).get();
   return snap.docs.map((d) => {
     const v = d.data();
-    return { id: d.id, need: v.need, when: v.when, name: v.name, phone: v.phone, page: v.page, status: v.status, notes: v.notes ?? "", createdAt: v.createdAt };
+    return { id: d.id, need: v.need, detail: v.detail, when: v.when, name: v.name, phone: v.phone, page: v.page, status: v.status, notes: v.notes ?? "", createdAt: v.createdAt };
   });
 }
 
@@ -96,6 +98,15 @@ export async function updateLead(id: string, patch: { status: LeadStatus; notes:
     return writeLocal(d);
   }
   await db().collection("leads").doc(id).update(patch);
+}
+
+export async function deleteLead(id: string) {
+  if (LOCAL) {
+    const d = await readLocal();
+    d.leads = d.leads.filter((l) => l.id !== id);
+    return writeLocal(d);
+  }
+  await db().collection("leads").doc(id).delete();
 }
 
 export async function readSettings(): Promise<Record<string, unknown> | null> {

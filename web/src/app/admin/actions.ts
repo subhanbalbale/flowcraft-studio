@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { ADMIN_COOKIE, cookieOptions, mintToken, passwordMatches, requireAdmin } from "@/lib/adminSession";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
-import { LEAD_STATUSES, updateLead, writePage, writeSettings, type LeadStatus } from "@/lib/store";
+import { deleteLead, LEAD_STATUSES, updateLead, writePage, writeSettings, type LeadStatus } from "@/lib/store";
 import { isPageKey, pageParts, PAGES, type FaqItem, type PageOverride } from "@/lib/pages";
 import { clean, getSettings } from "@/lib/settings";
 
@@ -27,6 +27,14 @@ export async function saveLeadEdit(form: FormData) {
   const status = String(form.get("status")) as LeadStatus;
   if (!id || !LEAD_STATUSES.includes(status)) return;
   await updateLead(id, { status, notes: String(form.get("notes") ?? "").slice(0, 2000) });
+  revalidatePath("/admin");
+}
+
+export async function removeLead(form: FormData) {
+  await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  if (!id) return;
+  await deleteLead(id);
   revalidatePath("/admin");
 }
 

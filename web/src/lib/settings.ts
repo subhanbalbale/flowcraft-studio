@@ -1,5 +1,4 @@
 import "server-only";
-import { PRODUCTS, type Status } from "./site";
 import { readSettings, safeRead } from "./store";
 
 /// The facts Subhan changes from /admin without a redeploy: prices, the
@@ -19,10 +18,10 @@ export type Settings = {
 /// cannot be read. These are the verified prices.
 export const DEFAULTS: Settings = {
   msmOffer: 3999,
-  msmRegular: 4999,
-  offerEnds: "",
+  msmRegular: 5999,
+  offerEnds: "2027-01-31",
   reviews: { m1: 2000, m3: 5000, m6: 9000, m12: 16000 },
-  starscanner: "soon",
+  starscanner: "live",
   leadsflowpro: "fix",
 };
 
@@ -58,8 +57,16 @@ export async function getSite() {
   const s = await getSettings();
   const offer = !s.offerEnds || todayIST() <= s.offerEnds;
   const msm = offer ? s.msmOffer : s.msmRegular;
+  const until = offer && s.offerEnds
+    ? new Date(`${s.offerEnds}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : "";
   const price = {
     mysitemaker: inr(msm),
+    /// "₹3,999 until 31 January 2027, then ₹5,999" during a dated offer, else "₹5,999 once".
+    mysitemakerLine: until ? `${inr(msm)} until ${until}, then ${inr(s.msmRegular)}` : `${inr(msm)} once`,
+    mysitemakerShort: until ? `${inr(msm)} until ${until.replace(/ \d{4}$/, "")}` : `${inr(msm)} once`,
+    /// "31 January 2027" while a dated offer runs, else empty.
+    mysitemakerUntil: until,
     mysitemakerNum: msm,
     mysitemakerRegular: inr(s.msmRegular),
     reviewsMonthly: inr(s.reviews.m1),
@@ -70,14 +77,5 @@ export async function getSite() {
   };
   const ssLive = s.starscanner === "live";
   const lfpLive = s.leadsflowpro === "live";
-  const LABEL: Record<string, [Status, string]> = {
-    "Star Scanner": ssLive ? ["live", "Live"] : ["soon", "Launching soon"],
-    LeadsFlowPro: lfpLive ? ["live", "Invite only"] : ["fix", "Under maintenance"],
-  };
-  const products = PRODUCTS.map((p) => ({
-    ...p,
-    ...(LABEL[p.name] && { status: LABEL[p.name][0], statusLabel: LABEL[p.name][1] }),
-    ...(p.name === "MySiteMaker" && { body: `${p.body} For ${price.mysitemaker} once.` }),
-  }));
-  return { settings: s, offer, price, ssLive, lfpLive, products };
+  return { settings: s, offer, price, ssLive, lfpLive };
 }

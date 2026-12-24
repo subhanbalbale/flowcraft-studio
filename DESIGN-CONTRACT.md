@@ -1,99 +1,155 @@
-# DESIGN-CONTRACT v2: FlowCraft Studio on Next.js + Firebase
+# Design contract v3: FlowCraft Studio, "Playful and clear"
 
-**Status: waiting for Subhan's `approve`.** Accent colour is decided (blue). Items still marked *recommended, your pick needed* are final once you approve.
+**Status: approved by Subhan on 24 December 2026.** Drawings of Home come next; website code starts only after those are approved.
 
-Visual reference for this contract: `mockups/home-v2.html` and its screenshots.
+Drawings: https://claude.ai/artifact/9KsBhfQbFDF5j9rv7GP8sb (row D and "Pictures for D"). The rules behind this contract are in `REDESIGN-PROMPT.md`; the facts are in `REDESIGN-AUDIT.md`. The previous contract is kept in `DESIGN-CONTRACT-v2-blue.md`.
 
-Reference: https://web-ignite.de/ (teardown in `REFERENCE-NOTES.md`). The verified facts and prices in `DESIGN-CONTRACT-static-v1.md` still apply; only design, stack and copy length change.
+## 1. What Subhan decided
 
-## 1. Look and feel (cloned from the reference, own identity)
-
-| Decision | Choice |
+| Question | Decision |
 |---|---|
-| Structure | Same rhythm as web-ignite: top bar, pill header, centred split-weight hero with floating 3D tiles, dark marquee, numbered service rows, work cards, dark audit panel, process steps, tools cards, project configurator, dark footer |
-| Dark sections | Yes, like the reference: top bar, marquee, audit panel, footer. Everything else light. *Recommended, your pick needed* |
-| Accent colour | **Blue `#1d4fd8`**, chosen by Subhan on 22 Dec 2026 after seeing both mockups. White on blue 6.64:1. The logo keeps its pink dot |
-| Ink, muted, ground | `#0a1320`, `#4a5566`, `#f2f5f9` (all AA, checked with contrast.mjs) |
-| Font | Plus Jakarta Sans 300 to 800, self-hosted (free, OFL, the reference's own font). Uppercase headings with key words in 800, the rest in 300 |
-| Shapes | Pills for buttons and chips, 16 to 22px cards, 28px panels, CSS 3D icon tiles |
-| Hero anchor | 3D tiles for Websites, Reviews, Software and Local SEO around the headline |
-| Brands | The five client logos in an endless sliding row of white cards, which pauses on hover |
-| Founder section | "Meet Subhan Balbale" on the home page and the About page. Until Subhan sends a portrait, the card shows the mascot, which looks toward the cursor and reacts when tapped. The portrait replaces it in one step when it arrives |
-| Custom cursor | A blue dot with a trailing ring. The ring becomes a soft halo over buttons and links, a filled blue circle with an arrow over cards, and white on dark sections. Buttons pull slightly toward the cursor. Desktop mouse only; phones and "reduce motion" keep the normal cursor |
-| Floating WhatsApp button | None. WhatsApp sits in the header, the planner and the footer |
-| Dark colour | Subhan found the dark cards distracting (22 Dec). Content sections stay light; only the thin marquee band and the footer are dark |
-| Page order | One idea per section: hero, brands, "Which one do you need?" (prices), what Subhan builds (3 rows), Google reviews (SSRS) with the free audit, founder, products, lead form, footer. Each product is explained in one place only, and the meaning comes before the product name |
-| Lead form | Replaces the planner. Three questions, one at a time, with tap-to-answer buttons and a progress bar: what you need, when you want to start, then name and WhatsApp number. Thank-you screen with reply hours. In the build, each lead is saved to Firestore and sent to Subhan's phone straight away |
-| Positioning and copy | From `COPY.md`: MySiteMaker (₹3,999) is for businesses that only need to be online; custom websites, online stores and software are built by Subhan on a quote and ranked with Super-SPA. A "Two ways to get online" section makes that split clear, and a products section lists Super-SPA (in daily use), Star Scanner as the home of Subhan's Smart Review System (launching soon), MySiteMaker (live) and LeadsFlowPro (under maintenance). The dark section on the home page is SSRS itself, with the free audit as a strip below it |
-| Copy length | Short. At most about 40 visible words per section, one idea per screen; details live on the product pages |
+| Direction | D: the feel of family.co, with our own characters |
+| Delight Hub and the Delight Services logo | Both come off the site |
+| Price for custom websites | "Written quote" only, no starting price |
+| Client work | Shahi Durbar and B&B Hotel Derby may be shown. Subhan confirms he has permission |
+| Portrait | Subhan sends it later. Until then his name in large type, no AI face |
+| Quotes and results | None until real ones arrive. No empty boxes and no made-up ones |
+| Hero icon tiles | Replaced by the characters |
+| Cartoon mascot | Removed |
+| Custom mouse cursor | Removed |
+| Moving logo slider | Replaced by two project cards |
 
-## 2. Motion (reference motion plus a scroll layer, because you asked for award-level)
+## 2. What we take from the reference
 
-| Layer | What it does |
+Measured on https://family.co on 24 December 2026.
+
+| We take | We do not take |
 |---|---|
-| From the reference | Headline lines unclip upward, blocks fade up with an 80ms stagger, 3D tiles pop in and float, marquee loops, blue or pink blur blobs drift |
-| Added on top (GSAP ScrollTrigger + Lenis smooth scroll) | Hero tiles follow the mouse and spread apart as you scroll. The process steps pin while the step number scrubs. Work cards tilt on hover. Numbers count up. Page transitions fade between routes |
-| Rules | Transform and opacity only, no layout jank. Everything turns off under "reduce motion". All text is in the HTML for Google before any script runs |
+| White page, centred hero, one idea per section, a lot of space | Its characters, pictures, words, font or code |
+| Friendly flat characters around the headline on computers, in one row on phones | Its app-only layout |
+| Headings 68px on computers and 44px on phones in the hero, 44px and 32px in sections | Its light grey small text |
+| Quick button response, 100 to 200 milliseconds | |
 
-Motion level: *recommended: reference plus scroll layer, your pick needed.* The alternatives are reference CSS only (lighter) or a WebGL hero (heaviest, slower on cheap phones).
+## 3. Colours
 
-## 3. Stack
-
-| Part | Choice | Why |
+| Name | Colour | Used for |
 |---|---|---|
-| Framework | Next.js 16 + React 19 + TypeScript + Tailwind 4 | Same versions as Star Scanner, so one stack across your products |
-| Data | Firestore (content, prices, leads), Storage (images) | Admin edits go live without a redeploy |
-| Rendering | Public pages pre-rendered; an admin save refreshes only the changed pages | Fast pages, good SEO |
-| Admin login | The signed, 12-hour cookie session from Star Scanner's `adminSession.ts`, with its own secret | Proven in your code; one operator |
-| Hosting | Firebase App Hosting. *Recommended, your pick needed* (the other option is staying on Netlify) | Same setup as Star Scanner |
-| Firebase project | A new project for FlowCraft Studio. *Recommended, your pick needed* | Keeps the site's data apart from Star Scanner's paying customers |
-| URLs | Clean URLs (`/sitemaker`); old `.html` addresses 301 to them | Nothing ranks yet, so the move is safe now |
+| Ink | `#1F1A2E` | Text, main buttons |
+| White | `#FFFFFF` | Page background |
+| Soft grey | `#F6F4F1` | Second button, quiet areas |
+| Grey text | `#5D586B` | Supporting text on white (6.83:1) |
+| Card text | `#4A4459` | Supporting text on coloured cards (7.7:1 or more) |
+| Marigold, berry, tomato, green, sky, lilac | `#FFBF35` `#E8336D` `#FF6542` `#16B26B` `#46AEFF` `#9B84FF` | Characters and pictures only, never small text |
+| Card tints | `#FFF1CF` `#FFE4EC` `#E2F2FF` `#DDF5E8` `#ECE7FF` | One tint for each service, the same on every page |
+| Error text | `#B4123F` | Form errors, always with words (6.78:1) |
 
-## 4. Admin panel, version 1 (my call)
+- **Service tints:** websites marigold, reviews pink, Google growth sky, software lilac, projects green.
+- **No dark sections.** The footer is soft grey. The site stays light when the phone is in dark mode.
+- **Logo:** the present mark stays as it is, beside the name.
 
-1. **Leads inbox**: quote form and configurator submissions, status (New, Contacted, Won, Lost), notes, source page.
-2. **Prices and offers**: MySiteMaker price and offer end date, review system plans. The offer badge hides itself when the date passes.
-3. **Product status**: Star Scanner "Launching soon" or "Live", LeadsFlowPro "Invite only" or "Open".
-4. **Work**: add or edit case studies with logo, screenshots, link, and a required "client gave permission" tick.
-5. **SEO per page**: title and description with length warnings, plus a Google and WhatsApp preview.
-6. **FAQs per page**: edits update the FAQ schema automatically.
+## 4. Type
 
-Version 2, later: blog and guides, real testimonials with consent, and a GSC and GA4 dashboard.
+| Use | Font | Computer | Phone |
+|---|---|---|---|
+| Hero heading | Gabarito 600 | 60 to 64px | 40px |
+| Section heading | Gabarito 600 | 44 to 52px | 30 to 34px |
+| Card heading | Gabarito 600 | 27px | 26px |
+| Body | Figtree 400 to 700 | 17 to 20px | 16 to 17px |
 
-## 5. Build order (you see each phase before the next starts)
+Both fonts are free and will be hosted on our own site. Headings are in normal sentence case. No text is smaller than 14px, and body lines stay under 75 characters.
 
-1. Scaffold, design system and the **home page** only, verified at 320 to 1440 with motion frames. You review it.
-2. The other pages: developer, MySiteMaker, Star Scanner, reviews, NFC, LeadsFlowPro, SEO, software, about.
-3. Admin panel and Firestore wiring, quote form and configurator.
-4. Deploy, redirects, sitemap, Search Console.
+## 5. Layout and shapes
 
-## 6. Not copied from web-ignite
+| Item | Rule |
+|---|---|
+| Page width | 1200px at most; 20px side margin on phones |
+| Space between sections | 120 to 160px on computers, 72 to 88px on phones |
+| Corners | Cards 28px, buttons fully round, phone frames 28px |
+| Buttons | Main: ink with white words. Second: soft grey. At least 48px tall, and they always show words |
+| Shadows | Almost none. Colour and space separate things |
+| Tap areas | At least 44px |
+| Focus | A 3px ink outline with a gap, visible on every link and button |
+| Variety | Cards of different sizes. No row of three equal icon cards. Not every section is centred |
 
-Its name, logo, copy, photos, project mockups, careers section and chat form. Our chat button opens WhatsApp.
+## 6. Pictures and characters
 
-## 7. Portrait and personal ranking (so a search for "Subhan Balbale" shows you with your photo)
+- **The cast:** shop, chai, star, map pin, phone, bag, tooth, cupcake and salon bottle. Flat colour, simple faces, ink arms and legs. They are drawn as code (SVG), so they stay sharp and light.
+- **One job each:** shop for websites, star for reviews, pin for Google growth, phone for software. They support the words and never replace them.
+- **How many:** about five characters in the Home hero, one or two in other sections, and none beside client work, prices or the form.
+- **Scenes:** counter, QR stand, salon, clinic, cafe and street are drawn. The four shops carry a visible "Example, not a client" label that never covers a character. The QR stand uses a real, tested code.
+- **Hand with phone:** not made. The phone character and real screens in a plain phone frame do that job.
+- **Product screens:** real captures only. Demo details are labelled "Demo data" or "Example".
+- **Record:** every picture gets a line in `web/IMAGE-SOURCES.md` with how it was made, the date and its label.
 
-What we build:
-- One person, one id. Star Scanner and MySiteMaker already point every page at `https://mysitemaker.in/about#subhan` as the canonical Person record (see Star Scanner `src/lib/entity.ts`). The new site uses the same `@id`, so search engines see one Subhan Balbale across all three sites.
-- The About page becomes the single home of the "Subhan Balbale" entity: the portrait, the name as H1, and `ProfilePage` + `Person` schema with `image` pointing at the portrait and `sameAs` linking LinkedIn, GitHub, Instagram and mysitemaker.in.
-- The portrait file is named `subhan-balbale.jpg`, with descriptive alt text and its own `ImageObject` (width, height, caption). The About page's share preview uses it.
-- The home founder section, the llms files and every product page credit link to the About page, so Google and AI assistants meet the same person and photo everywhere.
+## 7. Motion
 
-What only you can do:
-- Use the **same photo** on LinkedIn, GitHub, Instagram and anywhere you are listed. Matching photos help Google link your profiles into one person.
-- After launch, submit the site in Search Console. When a Google knowledge panel appears for your name, claim it with "Get verified".
-- Build mentions on other sites: credit links on client sites, a MySiteMaker launch on Product Hunt, LinkedIn articles, interviews or podcasts.
+| Moment | What happens |
+|---|---|
+| Hero | The characters pop in once, then a real product screen comes to life once: a Google listing turns into a report, on phones too. All of it settles within 5 seconds |
+| Home story | One scroll scene on the street: a grey shop gets its website, then reviews, then a dashboard, and turns bright. Labelled "Example" |
+| Work | A project's screen grows into its own page where the browser supports it; elsewhere the page simply opens |
+| Small touches | Buttons, form steps and the menu respond within 200ms |
 
-Honest limit: Google and AI assistants decide whether to show a knowledge panel or a photo. We can give them everything they need, but no one can force it.
+Only position, size and opacity move. Words are never hidden while waiting for motion. With reduced motion on, or JavaScript off, everything is visible and still. No new library is needed, and the present smooth-scroll library (Lenis) is removed so that scrolling feels normal.
 
-Portrait to send: a recent photo of your face, at least 1200px tall, plain or soft background, good light, the same one you will use on LinkedIn.
+## 8. Pages
 
-## 8. Instagram accounts (checked 22 Dec 2026)
+Menu: **Websites · Google growth · Software · Work · About**, plus the **Start a project** button. All present addresses stay.
 
-- Personal: instagram.com/__subhan.10_ goes in the Person `sameAs`. Today it says "AI Engineer & Software Architect", "Creator of LeadsFlowPro & SiteMaker", "Dubai" and links to flowcraftstudio.netlify.app. Every one of those clashes with the site, Star Scanner and MySiteMaker, so the bio is fixed before the link is added.
-- Studio: instagram.com/_flowcraft.studio goes in the Organization `sameAs` only. Star Scanner's `FOUNDER_SAME_AS` lists it under the Person; move it to the studio record there too. Its bio still sells "Motion Videos" and links to the old netlify domain.
-- The personal profile photo is 150px, full body, at night. It cannot be the portrait.
+| Page | The one section made only for it |
+|---|---|
+| Home `/` | The street story |
+| Websites `/website-developer-navi-mumbai` | A live site you can scroll, and "ready or custom?" help |
+| Google growth `/seo-retainers` | A sample monthly report, labelled "Sample report" |
+| Software `/custom-software` | A working product screen; other makers' systems in a separate, credited area |
+| Reviews `/reviews` | The customer's four taps, shown on a phone |
+| QR and NFC `/nfc` | The stand, from tap to page |
+| Star Scanner `/starscanner`, MySiteMaker `/sitemaker` | Short handover pages with real screens |
+| LeadsFlowPro `/leadsflowpro` | "Under maintenance", with "Tell me when it is back" |
+| Work `/work`, `/work/shahi-durbar`, `/work/bb-hotel-derby` (new) | Project stories |
+| About `/about` | Name in large type, then the portrait when it arrives |
+| Contact `/contact`, Privacy `/privacy` (new) | The form and hours; a simple privacy draft for Subhan to review |
+| Links `/links` and the 404 page | New style only |
 
-Subhan is based in Ulwe, Navi Mumbai (confirmed 22 Dec). Final bios for both Instagram accounts and LinkedIn are in `PROFILE-BIOS.md`.
+**Home, in order:** hero, proof strip, what do you need, a real project, software we built, how it works, who you will work with, questions, start. At most 9 phone screens. The coloured cards in drawing D become the four "What do you need?" doors, each with its price or "Written quote". On phones a real product screen closes the hero.
 
-Both links point to the new site's About page (personal) and home page (studio) on launch day.
+## 9. Words
+
+- **Headline:** "Get your business online, found on Google and easier to run."
+- **Buttons:** "Tell us what you need", "Message on WhatsApp", "See the live site", "Get my free Google report".
+- Simple English in short sentences. No jargon on sales pages, no em dashes, no false urgency, and no promise of rankings, reviews or sales.
+- Every customer gets the same Google review link. We never write that only happy customers are asked.
+- Prices come from `web/src/lib/settings.ts` and `/admin`, never typed into a page.
+
+## 10. Facts to put right during the build
+
+- Every wrong fact and page bug in sections 4 and 5 of `REDESIGN-AUDIT.md` is fixed, including "launching soon" for Star Scanner.
+- Every price and product fact is compared with the live products on the day of release.
+- Delight Hub: no mentions left on any page or in the `llms` text. Its images are deleted only after Subhan confirms.
+- Shahi Durbar, Ice Cream Factory and Alice in Gelato Land are shown as one client group.
+- The LeadsFlowPro label follows its status in `/admin`. No price and no "Try it" button while it is down.
+- Star Scanner gets a payment link only if it can approve orders. Otherwise we link only to the free report.
+
+## 11. Not allowed
+
+Dark sections, gradients, glass effects, floating WhatsApp button, custom cursor, logo slider, countdowns, invented clients, quotes, stars or numbers, other people's software shown as ours, stock people, outside scripts, and copies of family.co's artwork.
+
+## 12. Still needed from Subhan
+
+None of these stops the Home drawing.
+
+| Item | Needed for |
+|---|---|
+| Portrait, at least 1200px tall | Home and About |
+| One client quote and one dated result | Project pages |
+| Yes or no: may we say Super-SPA is used for every client? | Google growth page |
+| Which untested open-source systems to remove or mark "on request" | Software page |
+| Telegram secrets, and the `www` address fix | Lead alerts and visitors who type www. Exact steps come before launch |
+
+## 13. What happens after `approve`
+
+1. Home is drawn in sets of one to three sections, phone and computer side by side, and each set is approved.
+2. Home is built on a new branch and previewed on this computer.
+3. The other pages follow in the order given in the prompt.
+4. The checks in section 12 of `REDESIGN-PROMPT.md` run, with evidence.
+5. Commit, push and deploy each need their own yes.

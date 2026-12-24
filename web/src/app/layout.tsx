@@ -1,16 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
 import { FOUNDER, FOUNDER_ID, LINKS, SITE_URL, STUDIO } from "@/lib/site";
-
-/// Plus Jakarta Sans, the reference's face. next/font serves it from this
-/// site, so no request goes to Google when the page loads.
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,10 +51,8 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={jakarta.variable} suppressHydrationWarning>
+    <html lang="en-IN">
       <head>
-        {/* Adds `js` before paint, so reveal-hidden blocks never flash and stay visible without JS. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>{children}</body>

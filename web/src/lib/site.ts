@@ -17,6 +17,8 @@ export const EMAIL = "subhanilyasbalbale@gmail.com";
 export const whatsapp = (text?: string) =>
   `https://wa.me/${PHONE_E164.slice(1)}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
+export const WA_HELLO = whatsapp("Hi Subhan, I found FlowCraft Studio and want to talk about a project.");
+
 export const LINKS = {
   mysitemaker: "https://mysitemaker.in",
   linkedin: "https://www.linkedin.com/in/subhanbalbale/",
@@ -30,60 +32,6 @@ export const LINKS = {
 export const FOUNDER_ID = "https://mysitemaker.in/about#subhan";
 
 export const STARSCANNER_URL = "https://starscanner.flowcraftstudio.in";
-
-export type Status = "live" | "soon" | "fix";
-
-export const PRODUCTS: {
-  name: string;
-  href: string;
-  status: Status;
-  statusLabel: string;
-  kicker?: string;
-  body: string;
-  icon: "chart" | "star" | "browser" | "pin";
-}[] = [
-  {
-    name: "Super-SPA",
-    href: "/seo-retainers#super-spa",
-    status: "live",
-    statusLabel: "In daily use",
-    body: "SEO engine. Scores a website on five pillars against the competitors ranking for its search: technical health, content, local signals, AI search and tracking.",
-    icon: "chart",
-  },
-  {
-    name: "Star Scanner",
-    href: "/starscanner",
-    status: "soon",
-    statusLabel: "Launching soon",
-    kicker: "Home of Subhan's Smart Review System",
-    body: "Finished, editable reviews for every customer at the counter, plus a free audit that scores your Google listing out of 100 against the businesses near you.",
-    icon: "star",
-  },
-  {
-    name: "MySiteMaker",
-    href: "/sitemaker",
-    status: "live",
-    statusLabel: "Live",
-    body: "Website builder. Websites for 20 kinds of Indian business, made from a Google Maps link.",
-    icon: "browser",
-  },
-  {
-    name: "LeadsFlowPro",
-    href: "/leadsflowpro",
-    status: "fix",
-    statusLabel: "Under maintenance",
-    body: "Lead finder. Finds businesses on Google Maps that still have no website of their own, with a reason to call each one.",
-    icon: "pin",
-  },
-];
-
-/// Logo files are 120px tall; `w` is the width at that height.
-export const CLIENTS = [
-  { file: "shahi-durbar", w: 362, name: "Shahi Durbar" },
-  { file: "bb-hotel-derby", w: 447, name: "B&B Hotel Derby" },
-  { file: "alice-in-gelato-land", w: 458, name: "Alice in Gelato Land" },
-  { file: "ice-cream-factory", w: 228, name: "Ice Cream Factory", tall: true },
-  { file: "delight-services", w: 248, name: "Delight Services" },
-];
-
-export const MARQUEE = ["Online stores", "Custom websites", "Super-SPA SEO", "Custom software", "Smart Review System", "MySiteMaker"];
+/// The free report. Pages link here, never to the paid setup, until Star Scanner can approve orders.
+export const REPORT_URL = `${STARSCANNER_URL}/grader`;
+export const reportLink = (live: boolean) => live ? REPORT_URL : whatsapp("Hi Subhan, I want a free report on my Google listing. My Google Maps link: ");
