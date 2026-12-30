@@ -36,7 +36,7 @@ export default async function Stores() {
         <div className="g4 head"><Rise>How it works</Rise></div>
         <Facts n items={[
           ["Tell us what you sell", "Send your Instagram page or a few product photos."],
-          ["Agree", "You see what the store will do and when it will be ready, in writing."],
+          ["We plan it", "We show you what your store will do and when it can be ready."],
           ["Try it", "You place a test order on your own phone before anyone else does."],
           ["Open", "We put it online and show you how to add products and see orders."],
         ]} />

@@ -39,46 +39,40 @@ export function Darken({ text }: { text: string }) {
   return <h1 className="t2" ref={h}>{text.split(" ").map((w, i) => <span key={i}>{w} </span>)}</h1>;
 }
 
-const WHOLE = "/film/computer-1", TALL = "/film/phone-1";
+/// One film in three shapes. The browser and the script pick with the same rule.
+const TALL = "(max-width:820px) and (orientation:portrait)", WIDE = "(min-aspect-ratio:1601/1000)";
 /// The still picture is the film at this moment, and the film starts here, so nothing jumps.
 const FIRST = 1.5;
 
-/// The opening film: always whole on the screen. A canvas fills the space beside
-/// it with the film's own edge colours.
+/// The opening film: always whole on the screen, drawn to the edges in every shape.
 export function Film() {
-  const video = useRef<HTMLVideoElement>(null), canvas = useRef<HTMLCanvasElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
-    const v = video.current!, c = canvas.current!, cx = c.getContext("2d")!, tall = matchMedia("(max-width:820px) and (orientation:portrait)");
-    let frame = 0;
-    // ponytail: 7 to 12.8 s is the software scene, the only one with a gap at its edge. New cut of the film = check these two times.
-    const edge = () => {
-      const w = v.videoWidth, h = v.videoHeight, W = c.clientWidth, z = v.clientWidth, side = (W - z) / 2;
-      if (c.width !== W) c.width = W;
-      cx.clearRect(0, 0, W, 720);
-      if (!w || side < 2 || v.readyState < 2) return;
-      const k = v.currentTime > 7 && v.currentTime < 12.8 ? 0 : 0.018, x = Math.max(3, Math.round(w * k)), o = side + z * k;
-      cx.drawImage(v, x, 0, 1, h, 0, 0, o, 720);
-      cx.drawImage(v, w - 1 - x, 0, 1, h, W - o, 0, o, 720);
-    };
-    const tick = () => { if (!v.paused) edge(); frame = requestAnimationFrame(tick); };
-    const load = () => { v.src = `${tall.matches ? TALL : WHOLE}.mp4`; v.addEventListener("loadedmetadata", () => { v.currentTime = FIRST; }, { once: true }); v.play().catch(() => {}); };
+    const v = video.current!, tall = matchMedia(TALL), wide = matchMedia(WIDE);
     const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    const still = calm() || saver;
+    const load = () => {
+      v.src = `/film/${tall.matches ? "phone-3" : wide.matches ? "wide-2" : "computer-3"}.mp4`;
+      v.addEventListener("loadedmetadata", () => { v.currentTime = FIRST; }, { once: true });
+      if (!still) v.play().catch(() => {});
+    };
     const state = () => setOn(!v.paused);
     v.muted = true;
     v.addEventListener("play", state);
     v.addEventListener("pause", state);
-    if (calm() || saver) { v.preload = "none"; v.src = `${tall.matches ? TALL : WHOLE}.mp4`; } else load();
+    if (still) v.preload = "none";
+    load();
     tall.addEventListener("change", load);
-    tick();
-    return () => { cancelAnimationFrame(frame); tall.removeEventListener("change", load); v.removeEventListener("play", state); v.removeEventListener("pause", state); };
+    wide.addEventListener("change", load);
+    return () => { tall.removeEventListener("change", load); wide.removeEventListener("change", load); v.removeEventListener("play", state); v.removeEventListener("pause", state); };
   }, []);
   return (
     <div className="vid">
-      <canvas ref={canvas} width="2" height="720" aria-hidden="true" />
       <picture>
-        <source media="(max-width:820px) and (orientation:portrait)" srcSet={`${TALL}.webp`} />
-        <img src={`${WHOLE}.webp`} alt="" fetchPriority="high" />
+        <source media={TALL} srcSet="/film/phone-3.webp" />
+        <source media={WIDE} srcSet="/film/wide-2.webp" />
+        <img src="/film/computer-3.webp" alt="" fetchPriority="high" />
       </picture>
       <video ref={video} muted loop playsInline aria-label="A short film of our websites, software, products and clients" />
       <button type="button" className={on ? undefined : "on"} aria-label={on ? "Pause the film" : "Play the film"} onClick={() => { const v = video.current!; if (v.paused) v.play(); else v.pause(); }}>

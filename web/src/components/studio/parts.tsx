@@ -122,7 +122,7 @@ export const Faq = ({ title, faqs }: { title: string; faqs: [string, string][] }
 export const Start = ({ ssLive, need }: { ssLive: boolean; need?: string }) => (
   <section className="go" id="start">
     <div className="l">
-      <div><h2 className="t1">Tell us what you need</h2><ol><li>Answer three quick questions.</li><li>Subhan replies on WhatsApp, {HOURS}.</li><li>You agree on everything before the work starts.</li></ol></div>
+      <div><h2 className="t1">Tell us what you need</h2><ol><li>Answer three quick questions.</li><li>Subhan replies on WhatsApp, {HOURS}.</li><li>You see the work as it takes shape and tell us what to change.</li></ol></div>
       <div><p>Or write to Subhan directly</p><div className="way"><a className="btn" href={WA_HELLO}><WaIcon />Message on WhatsApp</a><a className="btn w" href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div>
     </div>
     <div><LeadForm ssLive={ssLive} start={need} /></div>

@@ -32,7 +32,7 @@ export default async function Websites() {
         <div className="g4 head"><Rise>How it works</Rise></div>
         <Facts n items={[
           ["Tell us", "Answer three questions here. Subhan replies on WhatsApp and asks what is missing."],
-          ["Agree", "You see what we will make and when, in writing, before the work starts."],
+          ["We plan it", "We suggest the pages you need and tell you when they can be ready."],
           ["See it", "You open the design on your own phone and tell us what to change."],
           ["Go live", "We put it online, test the buttons and show your team how to use it."],
         ]} />

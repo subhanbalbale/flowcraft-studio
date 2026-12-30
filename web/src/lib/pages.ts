@@ -42,7 +42,7 @@ export const PAGES = {
     description: () => "Websites designed and built by Subhan Balbale in Ulwe, Navi Mumbai. Made for your brand, easy to use on a phone, and set up so Google can read them.",
     faqTitle: "Questions about websites",
     faqs: () => [
-      ["How long does a website take?", "It depends on the number of pages and what the website must do. We agree a date with you before we start."],
+      ["How long does a website take?", "It depends on the number of pages and what the website must do. We give you a date once we know what you need."],
       ["Who owns the website?", "You do. The web address is registered in your name and we hand over the code."],
       ["Can I change things myself later?", "Yes. We can add a simple page where your team changes the menu, services or photos."],
       ["How do I choose a website designer in Navi Mumbai?", "Open the websites they have built, on your own phone. Ask who will do the work, who owns it afterwards and who you call when something breaks. Ask us the same questions."],

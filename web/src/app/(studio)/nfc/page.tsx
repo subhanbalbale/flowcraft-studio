@@ -37,7 +37,7 @@ export default async function Stands() {
         <div className="g4 head"><Rise>How to order</Rise></div>
         <Facts n items={[
           ["Send us", "Your logo, the link it should open and how many you need."],
-          ["Agree", "We confirm the design and the delivery in writing."],
+          ["See the design", "We send you the design on WhatsApp and tell you when it can arrive."],
           ["Receive", "We print it, set the link, test it and send it to you."],
         ]} />
         <p className="after">Only need a QR on paper? SSRS includes a stand and a poster you can print near you. <A href="/reviews">See Google reviews</A></p>

@@ -17,8 +17,8 @@ ul,ol{list-style:none;padding:0}h1,h2,h3,h4{font-weight:400;font-size:1rem;text-
 header{position:sticky;top:0;z-index:5;background:#fff;align-items:center;padding:0 var(--g);height:var(--hh)}
 header .lg img{height:clamp(27px,1.700vw,40px);width:auto}header nav{grid-column:3/5;display:flex;justify-content:flex-end;gap:1.400em}header nav a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/0 1px no-repeat;transition:background-size .4s var(--e)}header nav a:hover{background-size:100% 1px}
 /* film: always whole on the screen. The sides are filled with the film's own edge colours */
-.vid{position:relative;overflow:hidden;border-radius:var(--r);background:var(--pink);margin-bottom:var(--g);height:min(calc(100svh - var(--hh) - var(--g)),calc((100vw - 2*var(--g))*.5625))}
-.vid canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.vid video{position:relative;height:100%;width:auto;max-width:none;aspect-ratio:16/9;margin:auto}
+.vid{position:relative;margin:0 auto var(--g);--free:calc(100svh - var(--hh) - var(--g));--shape:.5625;height:min(var(--free),calc((100vw - 2*var(--g))*var(--shape)));height:round(down,min(var(--free),calc((100vw - 2*var(--g))*var(--shape))),1px);max-width:calc(var(--free)*2.55)}
+.vid video,.vid picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}@media(min-width:821px){.vid picture img{clip-path:inset(1px)}}@media(min-aspect-ratio:1601/1000){.vid{--shape:.41667}}
 .vid button{z-index:2;position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;transition:opacity .25s}.vid:hover button,.vid button:focus-visible,.vid button.on{opacity:1}
 /* what do you need */
 .ask{padding-top:clamp(56px,5vw,110px)}.ask .hd{align-items:end;margin-bottom:clamp(22px,2vw,40px)}.ask .hd h2{grid-column:1/4}.ask .hd p{text-align:right}
@@ -92,7 +92,7 @@ footer{padding:clamp(48px,5vw,110px) var(--g) var(--g)}footer .g4{row-gap:2rem;m
  .duo>div{min-height:0}.new{min-height:480px!important}.try{grid-template-columns:1fr;justify-items:center}.steps{grid-template-columns:1fr 1fr;width:100%}.me .ps{max-width:520px;width:100%}.why li{grid-column:span 2}.ss .nt p.lab{margin-top:1.200rem;max-width:44ch}.me .tx{padding:1.600rem 0 0}.faq h2{margin-bottom:1.800rem}
  .go{padding:20px 10px 10px}.go .l{padding:0 8px}.way .btn{width:100%;padding:0 8px}.lf{padding:18px 14px}
  footer .g4>div{grid-column:span 2}}
-@media(max-width:820px) and (orientation:portrait){.vid{height:min(calc(100svh - var(--hh) - var(--g)),calc((100vw - 2*var(--g))*1.250))}.vid video{aspect-ratio:4/5}}
+@media(max-width:820px) and (orientation:portrait){.vid{--shape:1.25}}
 @media(max-width:400px){.an{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,*::details-content{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* menus */
@@ -103,7 +103,7 @@ header{grid-template-columns:repeat(4,minmax(0,1fr))}header nav.big{grid-column:
 header nav .mt a.sky,.small .mt a.sky{background:var(--sky)}header nav .mt a.rose,.small .mt a.rose{background:var(--rose)}header nav .mt a.lilac,.small .mt a.lilac{background:var(--lilac)}header nav .mt a.lime,.small .mt a.lime{background:var(--lime)}header nav .mt a.deep,.small .mt a.deep{background:var(--deep);color:#fff}header nav .mt a.blue,.small .mt a.blue{background:var(--blue);color:#fff}
 .big>a[aria-current]{background-size:100% 1px!important}
 /* film: a still picture until the film plays */
-.vid picture img{position:absolute;height:100%;width:auto;max-width:none;aspect-ratio:16/9;left:50%;translate:-50%}.vid video{background:none}@media(hover:none){.vid button{opacity:1}}
+.vid video{background:none}@media(hover:none){.vid button{opacity:1;right:0;bottom:-52px;background:#f1f0f5}}
 /* pages after Home */
 .top{padding-top:clamp(40px,4.400vw,100px);margin-bottom:clamp(40px,4vw,90px)}.top h1{max-width:15ch;text-wrap:balance}.top .g4{margin-top:clamp(24px,2.600vw,60px);align-items:end}.top .g4 p{grid-column:1/4;max-width:38em}.acts{grid-column:4;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.5rem}
 .more{text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}.more:hover{text-decoration-thickness:2px}

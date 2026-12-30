@@ -38,7 +38,7 @@ export default async function About() {
       <section>
         <div className="g4 head"><Rise>How I work</Rise></div>
         <Facts items={[
-          ["In writing first", "You agree on everything before I start."],
+          ["You see it early", "I show you the work while it is being made, so you can change things."],
           ["One person", "The person you talk to is the person who does the work."],
           ["You own it", "If I write the code for you, it is yours."],
           ["No false promises", "I never buy reviews or links, and I never promise first place on Google."],

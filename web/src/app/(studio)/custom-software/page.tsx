@@ -43,7 +43,7 @@ export default async function Software() {
         <div className="g4 head"><Rise>How a project goes</Rise></div>
         <Facts n items={[
           ["Show us", "Send a photo of your bill book, register or sheet on WhatsApp."],
-          ["Agree", "You get the list of screens and the date in writing."],
+          ["We plan it", "We show you which screens you need and when they can be ready."],
           ["Test it", "You try it with your own work and tell us what to change."],
           ["Go live", "We train your team and hand over the code."],
         ]} />
