@@ -12,7 +12,7 @@ export default async function Websites() {
     <>
       <Service path={PATH} name="Website design and development in Navi Mumbai" type="Website design and development" />
       <Crumbs name="Websites" path={PATH} />
-      <Top h="Website designer in Navi Mumbai" p="We design your website for your brand, build it, and put it online. You talk to the person who makes it."><Want need={WEBSITE}>I want a website</Want></Top>
+      <Top h="Website designer and developer in Navi Mumbai" p="We design your website for your brand, build it, and put it online. You talk to the person who makes it."><Want need={WEBSITE}>I want a website</Want></Top>
       <section className="tiles">
         <Tile top size="wd" tone="sky" pic={<Frame name="shahi" alt="Shahi Durbar website on a computer, then on a phone" />} h="Shahi Durbar" p="One website for three dessert brands, with a menu their own team changes." act={<Go href="/work/shahi-durbar">See the project</Go>} />
         <Tile top size="na" tone="rose" pic={<Phone className="mid" src="/img/brite-phone.webp" w={460} h={995} alt="Brite Caterers website on a phone" />} h="Brite Caterers" p="A website for a Mumbai caterer. The menu and the consultation button come first." />

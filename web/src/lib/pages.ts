@@ -38,7 +38,7 @@ export const PAGES = {
   websites: {
     path: "/website-developer-navi-mumbai",
     label: "Websites",
-    title: () => "Website Designer in Navi Mumbai | FlowCraft Studio",
+    title: () => "Website Developer in Navi Mumbai | FlowCraft Studio",
     description: () => "Websites designed and built by Subhan Balbale in Ulwe, Navi Mumbai. Made for your brand, easy to use on a phone, and set up so Google can read them.",
     faqTitle: "Questions about websites",
     faqs: () => [
