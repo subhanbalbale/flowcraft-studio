@@ -1,71 +1,52 @@
 import Image from "next/image";
-import Faq from "@/components/studio/Faq";
-import { Crumbs, JsonLd, More } from "@/components/studio/parts";
-import s from "@/components/studio/studio.module.css";
-import { READY_URL } from "@/lib/leadOptions";
+import { Crumbs, Facts, Faq, Go, JsonLd, Phone, Rise, Start, Tile, Top } from "@/components/studio/parts";
 import { pageCopy, pageMetadata } from "@/lib/pages";
 import { LINKS, SITE_URL } from "@/lib/site";
 
 const PATH = "/sitemaker";
-
 export const generateMetadata = () => pageMetadata("sitemaker");
 
 export default async function MySiteMaker() {
-  const { site: { price }, faqTitle, faqs } = await pageCopy("sitemaker");
-  const make = <a className={s.btn} href={READY_URL}>Make my website</a>;
+  const { site: { ssLive }, faqTitle, faqs } = await pageCopy("sitemaker");
   return (
-    <main className={s.wrap}>
+    <>
       <JsonLd data={{
-        "@type": "Product",
+        "@type": "WebApplication",
         "@id": `${SITE_URL}/#mysitemaker`,
         name: "MySiteMaker",
-        description: "Ready one-page websites for 20 kinds of Indian shop, with six designs, a preview before payment and hosting included.",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description: "Ready one-page websites for Indian businesses, with six designs and a preview before payment.",
         url: `${LINKS.mysitemaker}/`,
-        image: `${SITE_URL}/home/mysitemaker-designs.webp`,
-        brand: { "@type": "Brand", name: "MySiteMaker" },
-        manufacturer: { "@id": `${SITE_URL}/#organization` },
-        offers: { "@type": "Offer", price: String(price.mysitemakerNum), priceCurrency: "INR", availability: "https://schema.org/InStock", url: `${LINKS.mysitemaker}/pricing` },
+        creator: { "@id": `${SITE_URL}/#organization` },
       }} />
       <Crumbs name="MySiteMaker" path={PATH} />
-
-      <section className={s.lead}>
-        <h1>A ready website for your shop</h1>
-        <p className={s.sub}>Pick a design on MySiteMaker, type in your details and see your finished website on your phone. Pay once, only if you like it.</p>
-        <div className={s.leadBtns}>{make}</div>
+      <Top h="Make your own business website" p="MySiteMaker is our own website maker. Pick a design, add your details and see it finished on your phone before you decide."><Go href={`${LINKS.mysitemaker}/templates`}>Open MySiteMaker</Go></Top>
+      <section className="tiles">
+        <Tile top size="wd" kind="msm" tone="blue" pic={<Image src="/img/msm.webp" alt="MySiteMaker home page" width={1500} height={938} sizes="(max-width:820px) 125vw, 60vw" loading="eager" />} h="Made for one job" p="A clear page with your services, photos, timings, WhatsApp and the way to your door." />
+        <Tile top size="na" kind="shop" tone="lilac" pic={<Phone className="mid" src="/home/bakery-energy-top.webp" w={624} h={1280} alt="Example bakery website in the Energy design" />} h="Change the design any time" p="One example bakery in the Energy design. There are six, and you can switch even when it is live." />
       </section>
 
       <section>
-        <div className={s.mmShow}>
-          <div className={s.mmRow} tabIndex={0} role="group" aria-label="One example bakery in three designs">
-            {["Luxury", "Premium", "Energy"].map((d, i) => (
-              <figure key={d}><figcaption>{d}</figcaption><div className={s.mmPhone}><Image src={`/home/bakery-${d.toLowerCase()}-top.webp`} alt={`Example bakery website in the ${d} design`} width={624} height={1280} sizes="(min-width: 1024px) 270px, 206px" loading={i ? "lazy" : "eager"} fetchPriority={i ? "auto" : "high"} /></div></figure>
-            ))}
-          </div>
-        </div>
-        <p className={s.mmCap}>One example bakery in three of the six designs. You can change the design later, even when your website is live.</p>
+        <div className="g4 head"><Rise>How it works</Rise></div>
+        <Facts n items={[
+          ["Pick a design", "Choose your kind of business and a look you like."],
+          ["Add your details", "Name, photos, services, timings and WhatsApp number."],
+          ["See it finished", "Open the preview on your own phone. The preview is free."],
+          ["Put it online", "Pay when you want it live. It is online within 6 working hours."],
+        ]} />
       </section>
 
-      <section className={s.mmPay}>
-        <div>
-          <h2 className={s.h2s}>Pay once</h2>
-          <b>{price.mysitemaker}</b>
-          {price.mysitemakerUntil && <p>Until {price.mysitemakerUntil}. After that it is {price.mysitemakerRegular}.</p>}
-          {make}
+      <section>
+        <div className="g4 head"><Rise>Which one is right for you?</Rise></div>
+        <div className="duo pick2">
+          <div className="lime" data-in><h3 className="t2">MySiteMaker is enough if</h3><ul className="t4"><li>One page can say it all.</li><li>You want people to call or message you.</li><li>You are happy to make it yourself.</li></ul><Go href={`${LINKS.mysitemaker}/templates`}>Open MySiteMaker</Go></div>
+          <div className="sky" data-in><h3 className="t2">Ask us to design it if</h3><ul className="t4"><li>You want to sell online or take bookings.</li><li>You need more pages or a login.</li><li>You want a design nobody else has.</li></ul><Go href="/website-developer-navi-mumbai">See our websites</Go></div>
         </div>
-        <ul>
-          <li>Hosting and a yourname.mysitemaker.in address are included.</li>
-          <li>There is no monthly fee and no renewal.</li>
-          <li>It is live within 6 working hours of your payment.</li>
-          <li>Your own address, like myshop.in, is extra. You pay the company that sells it, usually ₹800 to ₹1,500 a year.</li>
-        </ul>
-      </section>
-
-      <section className={s.mmFit}>
-        <div className={s.yellow}><h2>This is enough if</h2><ul><li>You want people to see your shop, prices and timings.</li><li>You want them to call or message you on WhatsApp.</li><li>One page is enough.</li></ul></div>
-        <div><h2>Ask us for a custom website if</h2><ul><li>You want to sell online or take bookings.</li><li>You need more pages or a login.</li><li>You want a design nobody else has.</li></ul><More href="/website-developer-navi-mumbai">See custom websites</More></div>
       </section>
 
       <Faq title={faqTitle} faqs={faqs} />
-    </main>
+      <Start ssLive={ssLive} />
+    </>
   );
 }

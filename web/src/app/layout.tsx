@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { FOUNDER, FOUNDER_ID, LINKS, SITE_URL, STUDIO } from "@/lib/site";
+import { EMAIL, FOUNDER, FOUNDER_ID, LINKS, SITE_URL, STUDIO } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "FlowCraft Studio: websites, online stores and software in Navi Mumbai",
+    default: "Website and Software Company in Navi Mumbai | FlowCraft Studio",
     template: "%s · FlowCraft Studio",
   },
-  description:
-    "Business websites, online stores and custom software, built by Subhan Balbale in Ulwe, Navi Mumbai and set up to show on Google. Ready websites from ₹3,999.",
+  description: "FlowCraft Studio designs websites and online stores, builds custom software and helps people find you on Google. By Subhan Balbale, Navi Mumbai.",
   openGraph: { siteName: STUDIO, locale: "en_IN", type: "website" },
   // Until launch day the site must stay out of search results.
   robots: process.env.NEXT_PUBLIC_INDEXABLE === "1" ? undefined : { index: false, follow: false },
@@ -26,7 +25,8 @@ const jsonLd = {
       "@id": ORG_ID,
       name: STUDIO,
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/logo.svg`,
+      logo: `${SITE_URL}/logo-512.png`,
+      email: EMAIL,
       founder: { "@id": FOUNDER_ID },
       telephone: "+91-93724-07018",
       address: { "@type": "PostalAddress", addressLocality: "Navi Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" },
@@ -51,9 +51,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* Movement on arrival (site.css, .mv) only when the visitor has not asked for less. If the page's own script never starts, everything shows after 5 seconds. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(d){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;d.classList.add("mv");setTimeout(function(){if(!d.dataset.live)d.classList.remove("mv")},5000)})(document.documentElement)` }} />
       </head>
       <body>{children}</body>
     </html>

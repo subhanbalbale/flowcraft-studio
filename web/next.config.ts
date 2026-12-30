@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // The film's file names carry a number, so a new film gets a new name and browsers can keep this one.
+      { source: "/film/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: "/:path*",
         headers: [

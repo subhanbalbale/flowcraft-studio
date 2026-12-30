@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import s from "./studio.module.css";
 
 /// A small working example for the Software page: a counter that takes a bill,
 /// and the owner's phone, which counts it at once. An example cafe with sample
@@ -46,10 +45,10 @@ export default function SampleTill() {
   const count = BILLS + paid.length;
 
   return (
-    <div className={s.screens}>
-      <div className={s.till2}>
-        <div className={s.th}>At the counter<span>Bill {count + 1}</span></div>
-        <div className={s.items}>
+    <div className="till lilac">
+      <div className="counter">
+        <div className="th">At the counter<span>Bill {count + 1}</span></div>
+        <div className="items">
           {ITEMS.map((i) => (
             <button key={i.k} type="button" onClick={() => change(i.k, 1)}>
               <svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">{i.art}</svg>
@@ -57,8 +56,8 @@ export default function SampleTill() {
             </button>
           ))}
         </div>
-        <div className={s.bill}>
-          <ul className={s.lines}>
+        <div className="bill2">
+          <ul className="lines">
             {ITEMS.filter((i) => bill[i.k]).map((i) => (
               <li key={i.k}>
                 <span>{bill[i.k]} x {i.name}</span>
@@ -66,21 +65,21 @@ export default function SampleTill() {
                 <button type="button" aria-label={`Remove one ${i.name}`} onClick={() => change(i.k, -1)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg></button>
               </li>
             ))}
-            {!due && <li className={s.none}>{last ? `Paid ${rs(total(last))}. The owner can see it now.` : "Tap an item to start a bill."}</li>}
+            {!due && <li className="none">{last ? `Paid ${rs(total(last))}. The owner can see it now.` : "Tap an item to start a bill."}</li>}
           </ul>
-          <div className={s.tot}><span>Total</span><span>{rs(due)}</span></div>
-          <button ref={pay} type="button" className={s.btn} aria-disabled={!due} onClick={take}>Take payment</button>
-          <p className={s.sr} role="status">{due ? `Total ${rs(due)}` : last ? `Paid ${rs(total(last))}. The day is now ${rs(day)}.` : ""}</p>
+          <div className="tot"><span>Total</span><span>{rs(due)}</span></div>
+          <button ref={pay} type="button" className="btn" aria-disabled={!due} onClick={take}>Take payment</button>
+          <p className="sr" role="status">{due ? `Total ${rs(due)}` : last ? `Paid ${rs(total(last))}. The day is now ${rs(day)}.` : ""}</p>
         </div>
       </div>
-      <div className={s.own}>
-        <h3>On the owner&apos;s phone</h3>
-        <p className={s.day}>{rs(day)}</p>
+      <div className="owner">
+        <h2>On the owner&apos;s phone</h2>
+        <p className="day t3">{rs(day)}</p>
         <p>{count} bills today</p>
-        <div className={s.bars} role="img" aria-label={`Sample sales by hour. ${hours.map(([h, v]) => `${h} ${rs(v)}`).join(", ")}`}>
+        <div className="bars" role="img" aria-label={`Sample sales by hour. ${hours.map(([h, v]) => `${h} ${rs(v)}`).join(", ")}`}>
           {hours.map(([h, v]) => <div key={h}><i style={{ height: `${(v * 78) / most}%` }} />{h}</div>)}
         </div>
-        <div className={s.most}>
+        <div className="most">
           <p>Most sold today</p>
           <ul>{top.map((i) => <li key={i.name}><span>{i.name}</span><span>{i.n}</span></li>)}</ul>
         </div>

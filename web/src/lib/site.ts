@@ -1,7 +1,5 @@
-/// Every fact the site states, in one place. Prices and statuses are checked
-/// against Star Scanner's `pricing.ts` and `entity.ts` and MySiteMaker's live
-/// site; change them here, never in a component. The admin panel (phase 3)
-/// takes these over from Firestore.
+/// Every fact the site states, in one place; change them here, never in a
+/// component. The site shows no prices for now (Subhan, 31 December 2026).
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://flowcraftstudio.in").replace(/\/$/, "");
 
@@ -12,7 +10,10 @@ export const HOURS = "Monday to Saturday, 10am to 7pm";
 
 export const PHONE_DISPLAY = "+91 93724 07018";
 export const PHONE_E164 = "+919372407018";
-export const EMAIL = "subhanilyasbalbale@gmail.com";
+export const EMAIL = "subhanbalbale@flowcraftstudio.in";
+
+/// Subhan's portrait, 4:5, in public/img. Empty: the page shows the logo mark in its place.
+export const PORTRAIT = "";
 
 export const whatsapp = (text?: string) =>
   `https://wa.me/${PHONE_E164.slice(1)}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

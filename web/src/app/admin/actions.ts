@@ -40,23 +40,16 @@ export async function removeLead(form: FormData) {
 
 export async function saveSettings(form: FormData) {
   await requireAdmin();
-  const n = (k: string) => form.get(k);
-  // Anything invalid keeps the value it had, so a typo never blanks a price.
-  const next = clean({
-    msmOffer: n("msmOffer"), msmRegular: n("msmRegular"), offerEnds: n("offerEnds"),
-    reviews: { m1: n("m1"), m3: n("m3"), m6: n("m6"), m12: n("m12") },
-    starscanner: n("starscanner"), leadsflowpro: n("leadsflowpro"),
-  }, await getSettings());
+  const next = clean({ starscanner: form.get("starscanner"), leadsflowpro: form.get("leadsflowpro") }, await getSettings());
   await writeSettings(next);
-  // Every public page shows a price or a status somewhere, so all of them refresh.
+  // A status can show on any public page, so all of them refresh.
   revalidatePath("/", "layout");
   revalidatePath("/llms.txt");
   revalidatePath("/llms-full.txt");
   redirect("/admin/settings?saved=1");
 }
 
-/// Stores only what differs from the built-in text, so untouched fields keep
-/// following price changes.
+/// Stores only what differs from the built-in text.
 export async function savePage(form: FormData) {
   await requireAdmin();
   const key = String(form.get("key") ?? "");

@@ -9,7 +9,7 @@ export default async function PagesList() {
   return (
     <>
       <div className="admhead"><h1>Pages</h1></div>
-      <p className="admnote" style={{ marginBottom: 18 }}>The title and description Google shows, and each page&apos;s questions. Pages you have not edited use the built-in text, which follows price changes.</p>
+      <p className="admnote" style={{ marginBottom: 18 }}>The title and description Google shows, and each page&apos;s questions. Pages you have not edited use the built-in text.</p>
       <div className="admlist">
         {rows.map(({ k, def, defaults, override }) => {
           const edited = [override.title && "title", override.description && "description", override.faqs && "questions"].filter(Boolean);
