@@ -45,7 +45,7 @@ export default async function Websites() {
 
       <section className="g4 big2">
         <h2 className="t2 half">Where we work</h2>
-        <div className="half"><p className="t4">We are in Ulwe and meet clients across Navi Mumbai, in Vashi, Nerul, Seawoods, Kharghar, CBD Belapur, Panvel and Airoli. For the rest of India we work on WhatsApp and calls.</p><More href="/about">Who you will work with</More></div>
+        <div className="half"><p className="t4">We are in Ulwe and meet clients across Navi Mumbai, Mumbai and Thane, including Vashi, Nerul, Seawoods, Kharghar, CBD Belapur, Panvel and Airoli. For the rest of India we work on WhatsApp and calls.</p><More href="/about">Who you will work with</More></div>
       </section>
 
       <Faq title={faqTitle} faqs={faqs} />

@@ -30,7 +30,7 @@ const jsonLd = {
       founder: { "@id": FOUNDER_ID },
       telephone: "+91-93724-07018",
       address: { "@type": "PostalAddress", addressLocality: "Navi Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" },
-      areaServed: ["Ulwe", "Navi Mumbai", "Mumbai", "India"],
+      areaServed: ["Ulwe", "Navi Mumbai", "Mumbai", "Thane", "India"],
       sameAs: [LINKS.instagramStudio, LINKS.mysitemaker],
     },
     {

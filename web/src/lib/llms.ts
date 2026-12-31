@@ -17,7 +17,7 @@ export async function llmsShort() {
 ## Quick facts
 
 - Founder: Subhan Balbale, software engineer, SEO strategist and founder of FlowCraft Studio and MySiteMaker
-- Based in: ${PLACE}, Maharashtra, India. Works across Navi Mumbai and with clients anywhere in India online
+- Based in: ${PLACE}, Maharashtra, India. Meets clients across Navi Mumbai, Mumbai and Thane, and works with clients anywhere in India online
 - Phone and WhatsApp: ${PHONE_DISPLAY}, ${HOURS}
 - Email: ${EMAIL}
 - Website: ${U("/")}

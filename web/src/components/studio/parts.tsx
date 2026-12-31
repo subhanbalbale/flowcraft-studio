@@ -52,7 +52,7 @@ export const Service = ({ path, id = `${path}#service`, name, type, about }: { p
     description: about,
     provider: { "@id": FOUNDER_ID },
     brand: { "@id": `${SITE_URL}/#organization` },
-    areaServed: [{ "@type": "City", name: "Navi Mumbai" }, { "@type": "City", name: "Mumbai" }, { "@type": "Country", name: "India" }],
+    areaServed: [{ "@type": "City", name: "Navi Mumbai" }, { "@type": "City", name: "Mumbai" }, { "@type": "City", name: "Thane" }, { "@type": "Country", name: "India" }],
   }} />
 );
 
