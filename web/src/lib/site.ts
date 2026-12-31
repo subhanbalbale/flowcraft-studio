@@ -12,7 +12,7 @@ export const PHONE_DISPLAY = "+91 93724 07018";
 export const PHONE_E164 = "+919372407018";
 export const EMAIL = "subhanbalbale@flowcraftstudio.in";
 
-/// Subhan's portrait, 4:5, in public/img. Empty: the page shows the logo mark in its place.
+/// Subhan's portrait, 4:5, at least 1000 x 1250. Name it /img/subhan-balbale.webp, so image search can read it. Empty: the page shows the logo mark in its place.
 export const PORTRAIT = "";
 
 export const whatsapp = (text?: string) =>

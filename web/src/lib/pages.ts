@@ -1,6 +1,6 @@
 import "server-only";
 import type { Metadata } from "next";
-import { EMAIL, HOURS, PHONE_DISPLAY, STUDIO } from "./site";
+import { EMAIL, FOUNDER, HOURS, PHONE_DISPLAY, PORTRAIT, STUDIO } from "./site";
 import { getSite } from "./settings";
 import { readPages, safeRead } from "./store";
 
@@ -161,14 +161,15 @@ export const PAGES = {
   about: {
     path: "/about",
     label: "About Subhan",
-    title: () => "Subhan Balbale, creator of SSRS | FlowCraft Studio",
-    description: () => "Subhan Balbale runs FlowCraft Studio in Ulwe, Navi Mumbai. He created Subhan's Smart Review System (SSRS), MySiteMaker, Star Scanner and Super-SPA.",
-    faqTitle: "Questions about me",
+    title: () => "Subhan Balbale | Web Developer in Navi Mumbai, Creator of SSRS",
+    description: () => "Who is Subhan Balbale? A software engineer and SEO strategist in Navi Mumbai. Founder of FlowCraft Studio, maker of MySiteMaker, Star Scanner and SSRS.",
+    faqTitle: "Questions about Subhan",
     faqs: () => [
-      ["Are you a freelancer or an agency?", "I work on my own and run FlowCraft Studio as my studio. You deal with me from the first message to the last fix."],
-      ["Where do you work?", "I am in Ulwe, Navi Mumbai. We can meet where it is comfortable for you, or do everything on WhatsApp and calls. I work with businesses all over India."],
-      ["What do you build with?", "Next.js, React, TypeScript, Node.js, Python and Firebase. For features that write or read text I use the Google Gemini API."],
-      ["How do I reach you?", `WhatsApp or call ${PHONE_DISPLAY}, or email ${EMAIL}. I reply ${HOURS}.`],
+      ["What is Subhan Balbale known for?", "Subhan Balbale created Subhan's Smart Review System (SSRS) and Star Scanner, and founded FlowCraft Studio and MySiteMaker in Navi Mumbai."],
+      ["Is Subhan Balbale a freelancer or an agency?", "Subhan works on his own and runs FlowCraft Studio as his studio. You deal with him from the first message to the last fix."],
+      ["Where is Subhan Balbale based?", "In Ulwe, Navi Mumbai. He can meet you across Navi Mumbai, Mumbai and Thane, or do everything on WhatsApp and calls. He works with businesses all over India."],
+      ["What does he build with?", "Next.js, React, TypeScript, Node.js, Python and Firebase. For features that write or read text he uses the Google Gemini API."],
+      ["How do I contact Subhan Balbale?", `WhatsApp or call ${PHONE_DISPLAY}, or email ${EMAIL}. He replies ${HOURS}.`],
     ] as QA[],
   },
   contact: {
@@ -240,7 +241,7 @@ export async function pageMetadata(key: PageKey): Promise<Metadata> {
     // A page-level openGraph replaces the layout's, file-based banner included, so it is named here.
     openGraph: {
       siteName: STUDIO, locale: "en_IN", type: key === "about" ? "profile" : "website", title, description, url: path,
-      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "FlowCraft Studio" }],
+      images: key === "about" && PORTRAIT ? [{ url: PORTRAIT, alt: FOUNDER }] : [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "FlowCraft Studio" }],
     },
   };
 }

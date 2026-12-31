@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { FOUNDER, PLACE, PORTRAIT } from "@/lib/site";
+import { FOUNDER, PLACE, PORTRAIT, STUDIO } from "@/lib/site";
 import { More } from "./parts";
 
 /// Subhan's portrait, or the logo mark until the photo is here.
 export const Portrait = () => (
-  <div className="ps">{PORTRAIT ? <Image src={PORTRAIT} alt={FOUNDER} width={1000} height={1250} sizes="(max-width:820px) 100vw, 24vw" /> : <Image className="mk" src="/logo.svg" alt="" width={436} height={400} />}</div>
+  <div className="ps">{PORTRAIT ? <Image src={PORTRAIT} alt={`${FOUNDER}, founder of ${STUDIO}`} width={1000} height={1250} sizes="(max-width:820px) 100vw, 24vw" /> : <Image className="mk" src="/logo.svg" alt="" width={436} height={400} />}</div>
 );
 
 export const Subhan = () => (

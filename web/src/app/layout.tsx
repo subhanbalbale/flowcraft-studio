@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { EMAIL, FOUNDER, FOUNDER_ID, LINKS, SITE_URL, STUDIO } from "@/lib/site";
+import { EMAIL, FOUNDER, FOUNDER_ID, LINKS, PORTRAIT, SITE_URL, STUDIO } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,10 +40,13 @@ const jsonLd = {
       givenName: "Subhan",
       familyName: "Balbale",
       jobTitle: "Software engineer and SEO strategist",
+      description: "Subhan Balbale is a software engineer and SEO strategist in Navi Mumbai, India. He founded FlowCraft Studio and MySiteMaker, and created Subhan's Smart Review System (SSRS), Star Scanner and Super-SPA.",
+      image: PORTRAIT ? `${SITE_URL}${PORTRAIT}` : undefined,
+      affiliation: { "@type": "CollegeOrUniversity", name: "Amity University Online" },
       worksFor: { "@id": ORG_ID },
       homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Navi Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" } },
-      knowsAbout: ["Technical SEO", "Local SEO", "Google Business Profile", "Next.js", "TypeScript", "Custom business software"],
-      sameAs: ["https://mysitemaker.in/about", LINKS.linkedin, LINKS.github, LINKS.instagramPersonal],
+      knowsAbout: ["Web development", "Web design", "Technical SEO", "Local SEO", "Google Business Profile", "Next.js", "TypeScript", "Custom business software"],
+      sameAs: ["https://mysitemaker.in/about", `${SITE_URL}/about`, LINKS.linkedin, LINKS.github, LINKS.instagramPersonal],
     },
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: STUDIO, inLanguage: "en-IN", publisher: { "@id": ORG_ID } },
   ],
