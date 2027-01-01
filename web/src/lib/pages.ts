@@ -203,6 +203,18 @@ export const PAGES = {
     title: () => "Privacy | FlowCraft Studio",
     description: () => "What flowcraftstudio.in asks for, why, where it is kept, how long we keep it, and how to have your name and number deleted.",
   },
+  terms: {
+    path: "/terms",
+    label: "Terms",
+    title: () => "Terms | FlowCraft Studio",
+    description: () => "How paid work with FlowCraft Studio goes: the written quote, changes, who owns the work, what we fix for free and how to stop.",
+  },
+  refunds: {
+    path: "/refunds",
+    label: "Refunds",
+    title: () => "Refunds | FlowCraft Studio",
+    description: () => "When FlowCraft Studio returns your money, what cannot be returned, how to ask and how long it takes.",
+  },
 } satisfies Record<string, Def>;
 
 export type PageKey = keyof typeof PAGES;

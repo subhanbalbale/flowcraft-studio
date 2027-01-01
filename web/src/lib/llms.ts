@@ -48,6 +48,8 @@ export async function llmsShort() {
 - [Full facts for AI systems](${U("/llms-full.txt")})
 - [Contact](${U("/contact")})
 - [Privacy](${U("/privacy")})
+- [Terms](${U("/terms")})
+- [Refunds](${U("/refunds")})
 `;
 }
 
@@ -76,7 +78,7 @@ export async function llmsFull() {
 ## Products built by Subhan Balbale
 
 ### MySiteMaker (${LINKS.mysitemaker}, live)
-- Ready one-page websites for 20 Indian trades, in six designs with three colours each. The owner fills in the details and can switch design later, even when the website is live.
+- Ready one-page websites for 20 Indian trades, in nine designs with three colours each. The owner fills in the details and can switch design later, even when the website is live.
 - The preview is free and payment puts it online, within 6 working hours. Owners edit it themselves.
 
 ### Star Scanner (${STARSCANNER_URL}, ${ssLive ? "live" : "launching soon"})

@@ -21,39 +21,22 @@ export function Arrive() {
   return null;
 }
 
-/// The big sentence that darkens word by word while scrolling.
-export function Darken({ text }: { text: string }) {
-  const h = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (calm()) return;
-    const el = h.current!, words = [...el.querySelectorAll("span")];
-    const draw = () => {
-      const r = el.getBoundingClientRect(), p = (innerHeight * 0.88 - r.top) / (innerHeight * 0.42 + r.height * 0.5);
-      words.forEach((w, i) => w.classList.toggle("on", i < p * words.length));
-    };
-    draw();
-    addEventListener("scroll", draw, { passive: true });
-    addEventListener("resize", draw);
-    return () => { removeEventListener("scroll", draw); removeEventListener("resize", draw); };
-  }, []);
-  return <h1 className="t2" ref={h}>{text.split(" ").map((w, i) => <span key={i}>{w} </span>)}</h1>;
-}
-
-/// One film in three shapes. The browser and the script pick with the same rule.
-const TALL = "(max-width:820px) and (orientation:portrait)", WIDE = "(min-aspect-ratio:1601/1000)";
+/// The same film in two sizes, so a phone does not download the big one.
+/// The browser and the script pick with the same rule.
+const SMALL = "(max-width:820px)";
 /// The still picture is the film at this moment, and the film starts here, so nothing jumps.
 const FIRST = 1.5;
 
-/// The opening film: always whole on the screen, drawn to the edges in every shape.
+/// The opening film, beside the headline on a computer and below it on a phone.
 export function Film() {
   const video = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
-    const v = video.current!, tall = matchMedia(TALL), wide = matchMedia(WIDE);
+    const v = video.current!, small = matchMedia(SMALL);
     const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     const still = calm() || saver;
     const load = () => {
-      v.src = `/film/${tall.matches ? "phone-3" : wide.matches ? "wide-2" : "computer-3"}.mp4`;
+      v.src = `/film/${small.matches ? "small-1" : "computer-4"}.mp4`;
       v.addEventListener("loadedmetadata", () => { v.currentTime = FIRST; }, { once: true });
       if (!still) v.play().catch(() => {});
     };
@@ -63,15 +46,13 @@ export function Film() {
     v.addEventListener("pause", state);
     if (still) v.preload = "none";
     load();
-    tall.addEventListener("change", load);
-    wide.addEventListener("change", load);
-    return () => { tall.removeEventListener("change", load); wide.removeEventListener("change", load); v.removeEventListener("play", state); v.removeEventListener("pause", state); };
+    small.addEventListener("change", load);
+    return () => { small.removeEventListener("change", load); v.removeEventListener("play", state); v.removeEventListener("pause", state); };
   }, []);
   return (
     <div className="vid">
       <picture>
-        <source media={TALL} srcSet="/film/phone-3.webp" />
-        <source media={WIDE} srcSet="/film/wide-2.webp" />
+        <source media={SMALL} srcSet="/film/small-1.webp" />
         <img src="/film/computer-3.webp" alt="" fetchPriority="high" />
       </picture>
       <video ref={video} muted loop playsInline aria-label="A short film of our websites, software, products and clients" />

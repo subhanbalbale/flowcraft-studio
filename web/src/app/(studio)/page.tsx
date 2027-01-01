@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { Darken, Film, Tabs, TryReview } from "@/components/studio/live";
-import { Bag, Checks, CREDIT, Facts, Faq, Finder, Frame, Go, More, Phone, Rise, Start, Tile, Want } from "@/components/studio/parts";
+import { Film, Tabs, TryReview } from "@/components/studio/live";
+import { Bag, Checks, CREDIT, Facts, Faq, Finder, Frame, Go, More, Phone, Rise, Start, Tile, WaIcon, Want } from "@/components/studio/parts";
 import { Subhan } from "@/components/studio/Subhan";
 import { GOOGLE, SOFTWARE, STORE, WEBSITE } from "@/lib/leadOptions";
 import { pageCopy, pageMetadata } from "@/lib/pages";
-import { LINKS, STARSCANNER_URL } from "@/lib/site";
+import { LINKS, STARSCANNER_URL, WA_HELLO } from "@/lib/site";
 import { NEW_SETS, WHY_SSRS } from "@/lib/ssrs";
 
 export const generateMetadata = () => pageMetadata("home");
@@ -15,7 +15,14 @@ export default async function Home() {
   const { site: { ssLive }, faqTitle, faqs } = await pageCopy("home");
   return (
     <>
-      <Film />
+      <section className="hi">
+        <div>
+          <h1 className="t2">We design websites and build software for businesses in Navi Mumbai and all over India.</h1>
+          <div className="way"><Want need="">Tell us what you need</Want><a className="btn soft" href={WA_HELLO}><WaIcon />Message on WhatsApp</a></div>
+          <p>You get a written quote before any work starts.</p>
+        </div>
+        <Film />
+      </section>
 
       <section className="ask">
         <div className="g4 hd"><h2 className="t2">What do you need?</h2><p className="lab">Tap one to start</p></div>
@@ -32,8 +39,6 @@ export default async function Home() {
           </Want>
         </div>
       </section>
-
-      <section className="say"><Darken text="We design websites and build software for businesses in Navi Mumbai and all over India." /></section>
 
       <section id="do">
         <div className="g4 head"><Rise>What we do</Rise></div>

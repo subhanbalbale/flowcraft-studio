@@ -45,14 +45,14 @@ export function StudioHeader() {
 const COLS: [string, Item[]][] = [
   ["What we do", DO],
   ["Our products", [...OURS, ["LeadsFlowPro", "/leadsflowpro"], ["QR and NFC stands", "/nfc"]]],
-  ["More", [...US, ["Instagram", LINKS.instagramStudio], ["LinkedIn", LINKS.linkedin], ["Privacy", "/privacy"]]],
+  ["More", [...US, ["Instagram", LINKS.instagramStudio], ["LinkedIn", LINKS.linkedin], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Refunds", "/refunds"]]],
 ];
 
 export function StudioFooter() {
   return (
     <footer>
       <div className="g4">
-        <div><h2 className="lab">{STUDIO}</h2><p>Websites, online stores and software.<br />{PLACE}.</p></div>
+        <div><h2 className="lab">{STUDIO}</h2><p>Websites, online stores and software.<br />{PLACE}.</p><p>© 2027 {STUDIO}</p></div>
         {COLS.map(([h, items]) => <div key={h}><h2 className="lab">{h}</h2>{items.map(([t, href]) => <A key={t} href={href}>{t}</A>)}</div>)}
       </div>
       <Logo />

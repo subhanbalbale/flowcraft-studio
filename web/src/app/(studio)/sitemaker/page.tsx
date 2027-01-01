@@ -16,7 +16,7 @@ export default async function MySiteMaker() {
         name: "MySiteMaker",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        description: "Ready one-page websites for Indian businesses, with six designs and a preview before payment.",
+        description: "Ready one-page websites for Indian businesses, with nine designs and a preview before payment.",
         url: `${LINKS.mysitemaker}/`,
         creator: { "@id": `${SITE_URL}/#organization` },
       }} />
@@ -24,7 +24,7 @@ export default async function MySiteMaker() {
       <Top h="Make your own business website" p="MySiteMaker is our own website maker. Pick a design, add your details and see it finished on your phone before you decide."><Go href={`${LINKS.mysitemaker}/templates`}>Open MySiteMaker</Go></Top>
       <section className="tiles">
         <Tile top size="wd" kind="msm" tone="blue" pic={<Image src="/img/msm.webp" alt="MySiteMaker home page" width={1500} height={938} sizes="(max-width:820px) 125vw, 60vw" loading="eager" />} h="Made for one job" p="A clear page with your services, photos, timings, WhatsApp and the way to your door." />
-        <Tile top size="na" kind="shop" tone="lilac" pic={<Phone className="mid" src="/home/bakery-energy-top.webp" w={624} h={1280} alt="Example bakery website in the Energy design" />} h="Change the design any time" p="One example bakery in the Energy design. There are six, and you can switch even when it is live." />
+        <Tile top size="na" kind="shop" tone="lilac" pic={<Phone className="mid" src="/home/bakery-energy-top.webp" w={624} h={1280} alt="Example bakery website in the Energy design" />} h="Change the design any time" p="One example bakery in the Energy design. There are nine, and you can switch even when it is live." />
       </section>
 
       <section>
